@@ -67,6 +67,7 @@ function pmSelectVariant(idx) {
   const opt = getVariants(_pmId)[idx];
   const nameEl = document.getElementById('pmVariantName');
   if (nameEl && opt) nameEl.textContent = opt.label;
+  if (window.pmHeroVariantChanged) pmHeroVariantChanged(opt ? opt.label : '');
 }
 
 // Escapes a value for use inside an HTML attribute
@@ -116,73 +117,104 @@ function openProduct(id, _fromHistory) {
       '<i class="fa ' + (isOut ? 'fa-ban' : 'fa-shopping-cart') + '" aria-hidden="true"></i> <span>' + (isOut ? 'Out of Stock' : 'Add to Cart') + '</span></button>';
   };
 
+  // Rating line for the buy column — uses the review stats already loaded at
+  // startup (window._sbReviewStats), so opening a product makes no extra request
+  const rs = (window._sbReviewStats || {})[id];
+  const ratingHtml = (rs && rs.count && typeof renderStarsDisplay === 'function')
+    ? '<span class="pm-stars" role="img" aria-label="' + rs.avg.toFixed(1) + ' out of 5 stars">' + renderStarsDisplay(rs.avg, 13) + '</span>' +
+      '<span class="pm-rate-num">' + rs.avg.toFixed(1) + ' <span>(' + rs.count + ')</span></span>'
+    : '<span class="pm-rate-none">No reviews yet</span>';
+  // The big word behind the product: the selected size/pack, else the category
+  const wordTxt = variants.length ? variants[0].label : catLabel(p.category);
+
   document.getElementById('prodModalBody').innerHTML =
     '<button type="button" class="pm-side-back-btn" onclick="closeProduct()" title="Back to Products" aria-label="Back to products"><i class="fa fa-arrow-left" aria-hidden="true"></i></button>' +
-    '<div class="pm-img-col">' +
-      '<img id="pmMainImg" src="' + (bigImg || '') + '" alt="' + _pmEsc(p.name) + '" onerror="imgError(this)" style="display:' + (bigImg ? '' : 'none') + '" />' +
-      '<div class="pm-img-fallback" id="pmFallback" style="display:' + (bigImg ? 'none' : 'flex') + '"><i class="fa fa-tools" aria-hidden="true"></i></div>' +
-    '</div>' +
-    '<div class="pm-info-col">' +
-      '<div class="pm-badge-row">' +
-        '<span class="pm-badge cat"><i class="fa fa-tag" aria-hidden="true"></i> ' + catLabel(p.category) + '</span>' +
-        (p.badge ? '<span class="pm-badge orange">' + p.badge + '</span>' : '') +
+    '<section class="pm-hero" id="pmHero" aria-label="' + _pmEsc(p.name) + '">' +
+      '<span class="pm-bg" aria-hidden="true"></span>' +
+
+      // ── Left: name, copy, trust points ──
+      '<div class="pm-left">' +
+        '<div class="pm-badge-row">' +
+          '<span class="pm-badge cat"><i class="fa fa-tag" aria-hidden="true"></i> ' + catLabel(p.category) + '</span>' +
+          (p.badge ? '<span class="pm-badge orange">' + p.badge + '</span>' : '') +
+        '</div>' +
+        '<h2 class="pm-name">' + p.name + '</h2>' +
+        '<div class="pm-meta">' +
+          '<span class="prod-modal-sku"><i class="fa fa-barcode" aria-hidden="true"></i><span id="prodModalSku">' + getProductSku(id) + '</span></span>' +
+        '</div>' +
+        '<p class="pm-desc" id="pmDescDisplay">' + p.desc + '</p>' +
+        '<ul class="pm-features">' +
+          '<li class="pm-feat"><i class="fa fa-check-circle" aria-hidden="true"></i><span>100% genuine, quality-tested product</span></li>' +
+          '<li class="pm-feat"><i class="fa fa-shipping-fast" aria-hidden="true"></i><span>Same-day delivery in Kuwait City</span></li>' +
+          '<li class="pm-feat"><i class="fa fa-shield-alt" aria-hidden="true"></i><span>Easy returns &amp; after-sales support</span></li>' +
+          '<li class="pm-feat"><i class="fa fa-tags" aria-hidden="true"></i><span>Bulk pricing available for contractors</span></li>' +
+        '</ul>' +
       '</div>' +
-      '<h2 class="pm-name">' + p.name + '</h2>' +
-      '<div class="pm-meta">' +
-        '<span class="prod-modal-sku"><i class="fa fa-barcode" aria-hidden="true"></i><span id="prodModalSku">' + getProductSku(id) + '</span></span>' +
-        (hasPrice ? '<span class="pm-stock-line ' + stockCls + '" role="status"><i class="fa ' + stockIcon + '" aria-hidden="true"></i> ' + stockTxt + '</span>' : '') +
+
+      // ── Middle: the product floating on a tinted backdrop ──
+      '<div class="pm-stage" id="pmStage">' +
+        '<span class="pm-word" id="pmWord" aria-hidden="true">' + _pmEsc(wordTxt) + '</span>' +
+        '<span class="pm-floor" id="pmFloor" aria-hidden="true"></span>' +
+        '<div class="pm-float" id="pmFloat"><div class="pm-tilt" id="pmTilt">' +
+          '<img id="pmMainImg" class="pm-shoe" src="' + (bigImg || '') + '" alt="' + _pmEsc(p.name) + '" draggable="false" onerror="imgError(this)" style="display:' + (bigImg ? '' : 'none') + '" />' +
+          '<div class="pm-img-fallback" id="pmFallback" style="display:' + (bigImg ? 'none' : 'flex') + '"><i class="fa fa-tools" aria-hidden="true"></i></div>' +
+        '</div></div>' +
+        '<span class="pm-loupe" id="pmLoupe" aria-hidden="true"><span></span></span>' +
+        (bigImg ? '<span class="pm-hint" id="pmHint" aria-hidden="true">Hold to zoom</span>' : '') +
       '</div>' +
-      (hasPrice
-        ? '<div class="pm-price" id="pmPriceDisplay">' + _pmPriceHtml(_pmCurrentPrice(p), p.id) + '</div>'
-        : '<div class="pm-price pm-price-ask">Price on request</div>') +
-      '<p class="pm-desc" id="pmDescDisplay">' + p.desc + '</p>' +
-      (variants.length ?
-        '<div class="pm-variant-block" role="radiogroup" aria-label="Size / Pack">' +
-          '<span class="pm-qty-lbl">Size / Pack: <b id="pmVariantName">' + variants[0].label + '</b></span>' +
-          '<div class="pm-variant-tiles" id="pmVariantTiles">' +
-            variants.map(function(v, i) {
-              var thumb = v.image || bigImg || '';
-              return '<button type="button" role="radio" aria-checked="' + (i === 0) + '" class="pm-variant-tile' + (i === 0 ? ' selected' : '') + '" onclick="pmSelectVariant(' + i + ')">' +
-                (thumb
-                  ? '<img src="' + thumb + '" alt="" onerror="this.parentNode.classList.add(\'pm-variant-tile-broken\')" />'
-                  : '<div class="pm-variant-tile-noimg"><i class="fa fa-tools" aria-hidden="true"></i></div>') +
-                '<span>' + v.label + ((hasPrice && v.price > 0 && v.price !== p.price) ? ' — ' + v.price.toFixed(3) + ' KWD' : '') + '</span>' +
-              '</button>';
-            }).join('') +
-          '</div>' +
-        '</div>'
-      : '') +
-      '<div class="pm-buybox">' +
-        ((hasPrice && !isOut) ?
-          '<div class="pm-qty-head"><span class="pm-qty-lbl" id="pmQtyLbl">Quantity</span><span class="pm-qty-hint" id="pmQtyHint"></span></div>' +
-          '<div class="pm-buy-row">' +
-            '<div class="pm-qty-ctrl" role="group" aria-labelledby="pmQtyLbl">' +
-              '<button type="button" id="pmQtyMinus" onclick="pmChangeQty(-1)" aria-label="Decrease quantity"><i class="fa fa-minus" aria-hidden="true"></i></button>' +
-              '<input type="number" inputmode="numeric" id="pmQtyDisplay" aria-label="Quantity" value="' + _pmQty + '" min="' + Math.max(1, limits.min) + '" autocomplete="off" oninput="pmQtyInput(this)" onblur="pmQtyBlur(this)" />' +
-              '<button type="button" id="pmQtyPlus" onclick="pmChangeQty(1)" aria-label="Increase quantity"><i class="fa fa-plus" aria-hidden="true"></i></button>' +
+
+      // ── Right: price, option, stock, quantity, buy ──
+      '<div class="pm-buy">' +
+        '<div class="pm-row"><span class="pm-label">Reviews</span><span class="pm-rating">' + ratingHtml + '</span></div>' +
+        '<div class="pm-row pm-row-price"><span class="pm-label">Price</span>' +
+          (hasPrice
+            ? '<div class="pm-price" id="pmPriceDisplay">' + _pmPriceHtml(_pmCurrentPrice(p), p.id) + '</div>'
+            : '<div class="pm-price pm-price-ask">Price on request</div>') +
+        '</div>' +
+        (variants.length ?
+          '<div class="pm-variant-block" role="radiogroup" aria-label="Size / Pack">' +
+            '<span class="pm-qty-lbl pm-label">Size / Pack: <b id="pmVariantName">' + variants[0].label + '</b></span>' +
+            '<div class="pm-variant-tiles" id="pmVariantTiles">' +
+              variants.map(function(v, i) {
+                var thumb = v.image || bigImg || '';
+                return '<button type="button" role="radio" aria-checked="' + (i === 0) + '" class="pm-variant-tile' + (i === 0 ? ' selected' : '') + '" onclick="pmSelectVariant(' + i + ')">' +
+                  (thumb
+                    ? '<img src="' + thumb + '" alt="" onerror="this.parentNode.classList.add(\'pm-variant-tile-broken\')" />'
+                    : '<div class="pm-variant-tile-noimg"><i class="fa fa-tools" aria-hidden="true"></i></div>') +
+                  '<span>' + v.label + ((hasPrice && v.price > 0 && v.price !== p.price) ? ' — ' + v.price.toFixed(3) + ' KWD' : '') + '</span>' +
+                '</button>';
+              }).join('') +
             '</div>' +
-            buyBtn('pmAddBtn', '') +
           '</div>'
-        : buyBtn('pmAddBtn', '')) +
+        : '') +
+        (hasPrice ? '<span class="pm-stock-line ' + stockCls + '" role="status"><i class="fa ' + stockIcon + '" aria-hidden="true"></i> ' + stockTxt + '</span>' : '') +
+        '<div class="pm-buybox">' +
+          ((hasPrice && !isOut) ?
+            '<div class="pm-qty-head"><span class="pm-qty-lbl" id="pmQtyLbl">Quantity</span><span class="pm-qty-hint" id="pmQtyHint"></span></div>' +
+            '<div class="pm-buy-row">' +
+              '<div class="pm-qty-ctrl" role="group" aria-labelledby="pmQtyLbl">' +
+                '<button type="button" id="pmQtyMinus" onclick="pmChangeQty(-1)" aria-label="Decrease quantity"><i class="fa fa-minus" aria-hidden="true"></i></button>' +
+                '<input type="number" inputmode="numeric" id="pmQtyDisplay" aria-label="Quantity" value="' + _pmQty + '" min="' + Math.max(1, limits.min) + '" autocomplete="off" oninput="pmQtyInput(this)" onblur="pmQtyBlur(this)" />' +
+                '<button type="button" id="pmQtyPlus" onclick="pmChangeQty(1)" aria-label="Increase quantity"><i class="fa fa-plus" aria-hidden="true"></i></button>' +
+              '</div>' +
+              buyBtn('pmAddBtn', '') +
+            '</div>'
+          : buyBtn('pmAddBtn', '')) +
+        '</div>' +
+        '<div class="pm-action-row">' +
+          '<button type="button" class="pm-wl-btn ' + (wished ? 'wishlisted' : '') + '" id="pmWlBtn" aria-pressed="' + wished + '" onclick="pmToggleWishlist(' + id + ', event)">' +
+            '<i class="fa fa-heart" aria-hidden="true"></i> <span>' + (wished ? 'Saved' : 'Save') + '</span>' +
+            '<span class="pm-burst" aria-hidden="true">' + '<i class="fa fa-heart"></i>'.repeat(7) + '</span>' +
+          '</button>' +
+          '<button type="button" class="pm-share-btn" onclick="shareProduct(' + id + ')">' +
+            '<i class="fab fa-whatsapp" aria-hidden="true"></i> <span>Share</span>' +
+          '</button>' +
+          '<button type="button" class="pm-review-btn" onclick="openReviews(' + id + ')">' +
+            '<i class="fa fa-star" aria-hidden="true"></i> <span>Reviews</span>' +
+          '</button>' +
+        '</div>' +
       '</div>' +
-      '<div class="pm-action-row">' +
-        '<button type="button" class="pm-wl-btn ' + (wished ? 'wishlisted' : '') + '" id="pmWlBtn" aria-pressed="' + wished + '" onclick="pmToggleWishlist(' + id + ', event)">' +
-          '<i class="fa fa-heart" aria-hidden="true"></i> <span>' + (wished ? 'Saved' : 'Save') + '</span>' +
-        '</button>' +
-        '<button type="button" class="pm-share-btn" onclick="shareProduct(' + id + ')">' +
-          '<i class="fab fa-whatsapp" aria-hidden="true"></i> <span>Share</span>' +
-        '</button>' +
-        '<button type="button" class="pm-review-btn" onclick="openReviews(' + id + ')">' +
-          '<i class="fa fa-star" aria-hidden="true"></i> <span>Reviews</span>' +
-        '</button>' +
-      '</div>' +
-      '<ul class="pm-features">' +
-        '<li class="pm-feat"><i class="fa fa-check-circle" aria-hidden="true"></i><span>100% genuine, quality-tested product</span></li>' +
-        '<li class="pm-feat"><i class="fa fa-shipping-fast" aria-hidden="true"></i><span>Same-day delivery in Kuwait City</span></li>' +
-        '<li class="pm-feat"><i class="fa fa-shield-alt" aria-hidden="true"></i><span>Easy returns &amp; after-sales support</span></li>' +
-        '<li class="pm-feat"><i class="fa fa-tags" aria-hidden="true"></i><span>Bulk pricing available for contractors</span></li>' +
-      '</ul>' +
-    '</div>' +
+    '</section>' +
     // Phone-only buy bar: appears once the inline button has scrolled out of view
     ((hasPrice && isOut) ? '' :
       '<div class="pm-sticky" id="pmSticky">' +
@@ -218,6 +250,7 @@ function openProduct(id, _fromHistory) {
   overlay.scrollTop = 0;
   document.body.classList.add('product-open');
   document.body.style.overflow = 'hidden';
+  if (window.pmHeroInit) pmHeroInit();
 
   const sticky = document.getElementById('pmSticky');
   const inlineBtn = document.getElementById('pmAddBtn');
@@ -252,6 +285,7 @@ function pmToggleWishlist(id, event) {
   btn.setAttribute('aria-pressed', on ? 'true' : 'false');
   const lbl = btn.querySelector('span');
   if (lbl) lbl.textContent = on ? 'Saved' : 'Save';
+  if (on && window.pmHeroBurst) pmHeroBurst(btn);
 }
 
 // "Customers Also Bought" — shown below the product info, same-category items
@@ -289,6 +323,7 @@ function closeProduct(_fromHistory) {
   document.body.style.overflow = '';
   document.body.classList.remove('product-open');
   if (_pmObserver) { _pmObserver.disconnect(); _pmObserver = null; }
+  if (window.pmHeroDestroy) pmHeroDestroy();
   _pmId = null; _pmQty = 1;
   if (wasOpen && _pmOpener && document.contains(_pmOpener)) {
     try { _pmOpener.focus({ preventScroll: true }); } catch (e) {}
