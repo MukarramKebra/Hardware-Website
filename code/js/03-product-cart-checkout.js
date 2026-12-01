@@ -268,8 +268,17 @@ function openProduct(id, _fromHistory) {
   // so the very first Back press exited the site entirely (e.g. straight
   // to the Google result you arrived from) instead of just closing the
   // product view.
+  // If a product is already showing (e.g. tapped one under "Customers Also
+  // Bought"), swap that history entry instead of stacking another — otherwise
+  // Back / the arrow button only steps to the previous product rather than
+  // closing the view.
   if (!_fromHistory) {
-    history.pushState({ pmOpen: true, id: id }, '', '#product-' + id);
+    const st = { pmOpen: true, id: id };
+    if (wasOpen && history.state && history.state.pmOpen) {
+      history.replaceState(st, '', '#product-' + id);
+    } else {
+      history.pushState(st, '', '#product-' + id);
+    }
   }
 }
 
@@ -343,6 +352,7 @@ window.addEventListener('popstate', function(e) {
   const wantsModal = e.state && e.state.pmOpen;
   if (isOpen && !wantsModal)      closeProduct(true);
   else if (!isOpen && wantsModal) openProduct(e.state.id, true);
+  else if (isOpen && wantsModal && e.state.id !== _pmId) openProduct(e.state.id, true);
 });
 
 // Effective ceiling for the quantity stepper: the smallest of live stock and
