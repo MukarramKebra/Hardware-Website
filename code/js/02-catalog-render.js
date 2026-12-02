@@ -297,7 +297,7 @@ function initOffersTicker() {
     // picker itself excludes it now too, see _foFilteredList).
     return (p && p.category !== 'cant-find-products') ? { p, sale: item.sale || 0 } : null;
   }).filter(Boolean);
-  if (!offers.length) { section.style.display = 'none'; return; }
+  if (!offers.length) { section.style.display = 'none'; if (window.__offersReady) window.__offersReady(); return; }
   section.style.display = '';
   // Products with an active sale show first — Array.sort is stable, so
   // otherwise ties keep the admin's original picked order within each group.
@@ -351,7 +351,7 @@ function initOffersTicker() {
   // restart visible/jarring instead of a seamless scroll.
   track.innerHTML = cards;
   const singleW = track.scrollWidth;
-  if (!singleW) { track.innerHTML = cards + cards; return; }
+  if (!singleW) { track.innerHTML = cards + cards; if (window.__offersReady) window.__offersReady(track); return; }
   const vw = window.innerWidth || 1280;
   // The loop needs ONE run of cards wider than the viewport: the track is
   // that run twice over and the animation shifts it by exactly half, so the
@@ -371,6 +371,10 @@ function initOffersTicker() {
   // strip still reads as moving rather than static.
   const TICKER_PX_PER_SEC = 45;
   track.style.animationDuration = Math.round((singleW * copies) / TICKER_PX_PER_SEC) + 's';
+  // Lets the page splash (inline script in index.html) lift now that the strip
+  // is built — it waits for the pictures in view too, so the offers are already
+  // there when the page is revealed instead of popping in afterwards.
+  if (window.__offersReady) window.__offersReady(track);
 }
 
 // ── SIDE BANNERS ──────────────────────────────────────────────────────────

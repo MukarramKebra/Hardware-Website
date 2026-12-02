@@ -213,6 +213,14 @@
   .prod-modal { padding:0 20px 112px; }
   .prod-modal-topbar { padding:10px 20px; margin:0 -20px 18px; }
   .pm-crumbs { display:none; }
+  /* Bar layout on tablet/phone: logo in the flow on the left, Back button on the
+     right. (On desktop the logo is pinned to the corner and the row is padded 80px
+     to clear it — on a phone the logo is wider than that, so it sat on top of the
+     Back button and swallowed taps.) */
+  .prod-modal-topbar-inner { padding-left:0; gap:12px; }
+  .pm-home-btn { position:static; padding:0; }
+  .pm-home-btn img { height:40px; }
+  .prod-back-btn { margin-left:auto; }
   .prod-modal-body { grid-template-columns:1fr; gap:18px; }
   .pm-related-section { margin-top:36px; }
   .pm-related-section .rv-grid { display:flex; overflow-x:auto; gap:12px; scroll-snap-type:x mandatory; padding-bottom:8px; margin:0 -20px; padding-left:20px; padding-right:20px; -webkit-overflow-scrolling:touch; scrollbar-width:thin; }

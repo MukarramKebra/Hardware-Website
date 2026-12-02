@@ -191,19 +191,56 @@
     // without scrolling). That made the splash sit on screen for however
     // long those images took instead of just covering the brief moment
     // before the page itself is actually ready.
-    var t0 = Date.now(), MIN_MS = 150, MAX_MS = 2500, done = false;
+    //
+    // It also holds the splash until the moving offers strip is populated AND
+    // the cards in view have their pictures — without that, a first visit (no
+    // cached strip yet) showed the whole page with an empty band where the
+    // offers belong, then the cards popped in a second later. initOffersTicker()
+    // (js/02-catalog-render.js) calls window.__offersReady(track) when it has
+    // built the strip (or window.__offersReady() if there's nothing to show);
+    // a returning visitor's cached strip (filled by the inline script after
+    // #offersTrack) is picked up at DOM-ready. MAX_MS is the safety net so a slow
+    // or failed request can never keep the splash up forever.
+    var t0 = Date.now(), MIN_MS = 150, MAX_MS = 4500, IMG_WAIT_MS = 2200, done = false, domReady = false, offersOk = false, offersCalled = false;
     function hide() {
       if (done) return; done = true;
       var el = document.getElementById('pagePreloader');
       if (el) el.classList.add('hide');
     }
-    function reveal() {
+    function check() {
+      if (!domReady || !offersOk) return;
       setTimeout(hide, Math.max(0, MIN_MS - (Date.now() - t0)));
     }
+    function offersDone() { offersOk = true; check(); }
+    window.__offersReady = function(track) {
+      if (offersCalled) return; offersCalled = true;
+      if (!track) { offersDone(); return; }
+      // Only the images actually on screen — cards further along the strip are
+      // loading="lazy" and would never fire until scrolled into view.
+      var vw = window.innerWidth || 1280, pending = 0, finished = false;
+      function fin() { if (finished) return; finished = true; offersDone(); }
+      Array.prototype.forEach.call(track.querySelectorAll('img'), function(img) {
+        var r = img.getBoundingClientRect();
+        if (img.complete || r.right <= 0 || r.left >= vw) return;
+        pending++;
+        var one = function() { if (--pending <= 0) fin(); };
+        img.addEventListener('load', one, { once: true });
+        img.addEventListener('error', one, { once: true });
+      });
+      if (!pending) fin(); else setTimeout(fin, IMG_WAIT_MS);
+    };
+    function ready() {
+      domReady = true;
+      var track = document.getElementById('offersTrack');
+      // Cached strip from the last visit is already in the DOM — wait only for
+      // its pictures, not for the network fetch that will refresh it later.
+      if (track && track.children.length) window.__offersReady(track);
+      else check();
+    }
     if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', reveal, { once: true });
+      document.addEventListener('DOMContentLoaded', ready, { once: true });
     } else {
-      reveal();
+      ready();
     }
     setTimeout(hide, MAX_MS);
   })();
