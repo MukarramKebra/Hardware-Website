@@ -59,7 +59,12 @@ function renderHiddenCats() {
   // "custom" = a genuinely new category created from this panel — no
   // storefront tile ever exists for these, so rename/delete both make sense
   // straight from here. "locked" = the one permanent catch-all, untouchable.
-  var entries = hiddenSlugs.map(function(s) { return { slug: s, label: (defsBySlug[s] || {}).label || s, kind: 'default' }; });
+  // A custom hidden category can ALSO sit in cat_hidden (as 'all', which pulls its
+  // products off the whole storefront, e.g. "Can't Find New") — list it once, as
+  // the custom entry with its real name and rename/delete controls.
+  var customSlugs = {};
+  getCustomHiddenCats().forEach(function(c) { customSlugs[c.slug] = true; });
+  var entries = hiddenSlugs.filter(function(s) { return !customSlugs[s]; }).map(function(s) { return { slug: s, label: (defsBySlug[s] || {}).label || s, kind: 'default' }; });
   entries = entries.concat(getCustomHiddenCats().map(function(c) { return { slug: c.slug, label: c.label, kind: 'custom' }; }));
   entries.push({ slug: CANT_FIND_SLUG, label: "Can't Find Products", kind: 'locked' });
   entries.sort(function(a, b) {

@@ -275,15 +275,21 @@
 .pm-hero .pm-feat { background:rgba(255,255,255,.6); padding:9px 12px; }
 
 /* Stage: spotlight, big word, floating product, floor shadow */
-.pm-stage { position:relative; container-type:inline-size; align-self:stretch; min-height:460px; min-width:0; }
+.pm-stage { position:relative; align-self:stretch; min-height:460px; min-width:0; }
 .pm-stage::before { content:''; position:absolute; inset:2% -4%; z-index:0; border-radius:50%; background:radial-gradient(closest-side,#fff 58%,rgba(255,255,255,0) 100%); translate:var(--mx,0%) var(--my,0%); pointer-events:none; }
 .pm-word { position:absolute; left:50%; top:4%; z-index:1; translate:-50% 0; font-size:calc(var(--n,14) * 1cqw); line-height:1; font-weight:900; letter-spacing:-.04em; text-transform:uppercase; white-space:nowrap; color:rgba(200,21,27,.13); pointer-events:none; user-select:none; }
+/* mix-blend-mode:multiply on the OUTERMOST moving layer drops the photo's white
+   background: white × backdrop = backdrop, so only the product (and its soft
+   shadow) shows over the pink hero. It has to sit on .pm-float, with no stacking
+   context between it and .pm-hero (which is isolated) — that's why .pm-stage no
+   longer uses container-type (it made one) and the loupe is sized in %. */
 .pm-float, .pm-tilt { position:absolute; inset:0; z-index:2; }
+.pm-float { mix-blend-mode:multiply; }
 .pm-tilt { transform-style:preserve-3d; }
-.pm-shoe { position:absolute; left:8%; top:6%; width:84%; height:80%; object-fit:contain; user-select:none; -webkit-user-drag:none; -webkit-mask-image:radial-gradient(ellipse 72% 72% at 50% 50%,#000 70%,transparent 100%); mask-image:radial-gradient(ellipse 72% 72% at 50% 50%,#000 70%,transparent 100%); }
+.pm-shoe { position:absolute; left:8%; top:6%; width:84%; height:80%; object-fit:contain; user-select:none; -webkit-user-drag:none; }
 .pm-hero .pm-img-fallback { position:absolute; inset:14% 14%; border-radius:50%; }
 .pm-floor { position:absolute; left:22%; right:22%; bottom:5%; height:6%; z-index:1; border-radius:50%; background:radial-gradient(closest-side,rgba(74,0,0,.26),transparent); filter:blur(4px); pointer-events:none; }
-.pm-loupe { position:absolute; left:0; top:0; z-index:4; width:max(140px,30cqw); aspect-ratio:1; border-radius:50%; overflow:hidden; background:#fff; box-shadow:0 0 0 3px #fff,0 18px 44px -12px rgba(0,0,0,.45); opacity:0; visibility:hidden; transform:scale(.7); pointer-events:none; transition:opacity .2s,transform .2s,visibility 0s .2s; }
+.pm-loupe { position:absolute; left:0; top:0; z-index:4; width:max(140px,30%); aspect-ratio:1; border-radius:50%; overflow:hidden; background:#fff; box-shadow:0 0 0 3px #fff,0 18px 44px -12px rgba(0,0,0,.45); opacity:0; visibility:hidden; transform:scale(.7); pointer-events:none; transition:opacity .2s,transform .2s,visibility 0s .2s; }
 .pm-loupe.show { opacity:1; visibility:visible; transform:scale(1); transition-delay:0s; }
 .pm-loupe > span { position:absolute; inset:0; background-repeat:no-repeat; }
 .pm-hint { position:absolute; left:2%; bottom:2%; z-index:3; font-size:10px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--gray-600); pointer-events:none; transition:opacity .5s; }

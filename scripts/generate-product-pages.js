@@ -110,7 +110,7 @@ async function loadData() {
     sbGet(SB_URL, SB_KEY, 'expert_hidden?select=product_id'),
     sbGet(SB_URL, SB_KEY, 'expert_stock?select=product_id,qty'),
     sbGetSoft(SB_URL, SB_KEY, 'expert_reviews?select=product_id,rating', []),
-    sbGetSoft(SB_URL, SB_KEY, 'expert_settings?key=in.(sku_map,brand_map,product_keywords,hidden_prices,product_variants)&select=key,value', [])
+    sbGetSoft(SB_URL, SB_KEY, 'expert_settings?key=in.(sku_map,brand_map,product_keywords,hidden_prices,product_variants,cat_hidden)&select=key,value', [])
   ]);
   const settingVal = (k) => {
     const row = settings.find((s) => s.key === k);
@@ -123,7 +123,8 @@ async function loadData() {
     brandMap: settingVal('brand_map'),
     keywords: settingVal('product_keywords'),
     hiddenPrices: settingVal('hidden_prices'),
-    variantMap: settingVal('product_variants')
+    variantMap: settingVal('product_variants'),
+    catHidden: settingVal('cat_hidden')
   };
 }
 
@@ -382,6 +383,7 @@ async function main() {
   const data = await loadData();
 
   const hiddenSet = new Set((data.hidden || []).map((r) => r.product_id));
+  const fullyHiddenCats = new Set(Object.keys(data.catHidden || {}).filter((s) => data.catHidden[s] === 'all'));
   const stockMap = {};
   (data.stock || []).forEach((r) => { stockMap[r.product_id] = r.qty; });
   const photoMap = {};
@@ -404,6 +406,9 @@ async function main() {
     if (row.hidden === true) { skipped++; continue; }
     if (hiddenSet.has(id)) { skipped++; continue; }
     if (!(id > 60)) { skipped++; continue; }
+    // A category hidden with 'all' (admin Categories tab / "Can't Find New") is
+    // filtered off the whole storefront, so it gets no page or sitemap entry either.
+    if (fullyHiddenCats.has((row.category || '').toLowerCase().replace(/[\s_]+/g, '-'))) { skipped++; continue; }
 
     const rawImg = photoMap[id] || row.img_url || row.image || row.img || '';
     const qty = (stockMap[id] !== undefined) ? stockMap[id] : null;

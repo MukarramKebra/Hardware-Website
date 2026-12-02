@@ -153,7 +153,6 @@ function openProduct(id, _fromHistory) {
 
       // ── Middle: the product floating on a tinted backdrop ──
       '<div class="pm-stage" id="pmStage">' +
-        '<span class="pm-word" id="pmWord" aria-hidden="true">' + _pmEsc(wordTxt) + '</span>' +
         '<span class="pm-floor" id="pmFloor" aria-hidden="true"></span>' +
         '<div class="pm-float" id="pmFloat"><div class="pm-tilt" id="pmTilt">' +
           '<img id="pmMainImg" class="pm-shoe" src="' + (bigImg || '') + '" alt="' + _pmEsc(p.name) + '" draggable="false" onerror="imgError(this)" style="display:' + (bigImg ? '' : 'none') + '" />' +
