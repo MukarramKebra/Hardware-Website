@@ -798,7 +798,7 @@ function matchesSearch(query, p) {
   const words    = normQ.split(' ').filter(w => w.length > 0);
   const haystack = normalizeQ(p.name) + ' ' +
                    normalizeQ(p.desc || '') + ' ' +
-                   normalizeQ(p.category || '') + ' ' +
+                   normalizeQ(catLabel(p.category || '')) + ' ' + // display name, not the raw slug: "marhaba" was renamed "Generators"
                    normalizeQ(p.subcategory || '') + ' ' +
                    normalizeQ(p.brand || '') + ' ' +
                    normalizeQ(_sbProductKeywords[p.id] || '') + ' ' +
@@ -846,7 +846,7 @@ function _searchVocab() {
   products.forEach(function(p) {
     addWords(p.name);
     addWords(p.brand);
-    addWords((p.category || '').replace(/-/g, ' '));
+    addWords(catLabel(p.category || ''));
     addWords(_sbProductKeywords[p.id]);
     addWords(ARABIC_NAMES[p.id]);
   });
