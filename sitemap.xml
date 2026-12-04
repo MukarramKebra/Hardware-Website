@@ -2,271 +2,13 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://mukarramkebra.github.io/Hardware-Website/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/20mm-bi-metal-hole-saw-100002.html</loc>
-    <lastmod>2026-07-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/19mm-bi-metal-hole-saw-100003.html</loc>
-    <lastmod>2026-07-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/17mm-bi-metal-hole-saw-100004.html</loc>
-    <lastmod>2026-07-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/16mm-bi-metal-hole-saw-100005.html</loc>
-    <lastmod>2026-07-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/14mm-bi-metal-hole-saw-100006.html</loc>
-    <lastmod>2026-07-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/engraving-bit-6-100007.html</loc>
-    <lastmod>2026-07-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/engraving-bit-5-100008.html</loc>
-    <lastmod>2026-07-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/chian-1mtr-100032.html</loc>
-    <lastmod>2026-07-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/knife-blade-100x18mm-10pcs-1-100037.html</loc>
-    <lastmod>2026-07-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/plastic-hand-brush-100041.html</loc>
-    <lastmod>2026-07-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/magnetic-welding-holder-100043.html</loc>
-    <lastmod>2026-07-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/inverter-mma-dc-welding-machine-160a-100071.html</loc>
-    <lastmod>2026-07-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://mukarramkebra.github.io/Hardware-Website/product/p180-sand-paper-125mm-5-100093.html</loc>
     <lastmod>2026-07-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/p80-sand-paper-125mm-5-100102.html</loc>
-    <lastmod>2026-07-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/vde-nut-screwdriver-9-0-125mm-100103.html</loc>
-    <lastmod>2026-07-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/dc-arc-welding-arc-mma-140-100104.html</loc>
-    <lastmod>2026-07-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/p60-sand-paper-125mm-5-100105.html</loc>
-    <lastmod>2026-07-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/vde-nut-screwdriver-8-0-125mm-100106.html</loc>
-    <lastmod>2026-07-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/welding-goggle-100107.html</loc>
-    <lastmod>2026-07-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/p40-sand-paper-125mm-5-100108.html</loc>
-    <lastmod>2026-07-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/vde-nut-screwdriver-7-0-125mm-100109.html</loc>
-    <lastmod>2026-07-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/welding-electrode-4-0-x-400-100110.html</loc>
-    <lastmod>2026-07-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/mandrel-100111.html</loc>
-    <lastmod>2026-07-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/vde-nut-screwdriver-6-0-125mm-100112.html</loc>
-    <lastmod>2026-07-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/welding-electrode-3-2-x-350-100113.html</loc>
-    <lastmod>2026-07-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/vde-nut-screwdriver-5-0-125mm-100116.html</loc>
-    <lastmod>2026-07-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/welding-electrode-2-5-x-300-100117.html</loc>
-    <lastmod>2026-07-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/vde-nut-screwdriver-4-0-125mm-100119.html</loc>
-    <lastmod>2026-07-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/welding-chipping-hammer-300g-100120.html</loc>
-    <lastmod>2026-07-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/hot-melt-glue-sticks-11mm-x-150mm-10-pcs-100121.html</loc>
-    <lastmod>2026-07-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/3pcs-magnetic-nut-socket-set-48mm-48mm-3-8-100123.html</loc>
-    <lastmod>2026-07-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/earth-clamp-500a-100124.html</loc>
-    <lastmod>2026-07-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/thin-cut-off-wheel-115-1-0-22-a60t-100125.html</loc>
-    <lastmod>2026-07-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/2-g-clamp-100126.html</loc>
-    <lastmod>2026-07-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/3pcs-magnetic-nut-socket-set-48mm-48mm-5-16-100127.html</loc>
-    <lastmod>2026-07-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/earth-clamp-300a-100128.html</loc>
-    <lastmod>2026-07-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/sds-maxtbull-point-280mm-100129.html</loc>
-    <lastmod>2026-07-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/4pcs-quick-ratchet-bar-clamp-set-100130.html</loc>
-    <lastmod>2026-07-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/3pcs-magnetic-nut-socket-set-48mm-48mm-1-4-100131.html</loc>
-    <lastmod>2026-07-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/electrode-holder-500a-100132.html</loc>
-    <lastmod>2026-07-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/american-style-electrode-holder-500a-100135.html</loc>
-    <lastmod>2026-07-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/27-22-22cm-canvas-bag-100159.html</loc>
-    <lastmod>2026-07-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/tools-bag-16-3-100165.html</loc>
-    <lastmod>2026-07-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/welding-machine-250a-mma-100192.html</loc>
-    <lastmod>2026-07-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -655,54 +397,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/bolt-12mm-x-40mm-1-kg-100272.html</loc>
-    <lastmod>2026-07-09</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/bolt-12mm-x-30mm-1-kg-100273.html</loc>
-    <lastmod>2026-07-09</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/bolt-10mm-x-150mm-1-kg-100274.html</loc>
-    <lastmod>2026-07-09</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/bolt-10mm-x-80mm-1-kg-100275.html</loc>
-    <lastmod>2026-07-09</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/bolt-10mm-x-60mm-1-kg-100276.html</loc>
-    <lastmod>2026-07-09</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/bolt-10mm-x-50mm-1-kg-100277.html</loc>
-    <lastmod>2026-07-09</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/bolt-10mm-x-40mm-1-kg-100278.html</loc>
-    <lastmod>2026-07-09</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/bolt-8mm-x-120mm-1-kg-100279.html</loc>
-    <lastmod>2026-07-09</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://mukarramkebra.github.io/Hardware-Website/product/wood-nails-9-kg-100293.html</loc>
     <lastmod>2026-07-09</lastmod>
     <changefreq>weekly</changefreq>
@@ -740,12 +434,6 @@
   </url>
   <url>
     <loc>https://mukarramkebra.github.io/Hardware-Website/product/drop-in-anchor-100301.html</loc>
-    <lastmod>2026-07-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/reflective-tape-1-100303.html</loc>
     <lastmod>2026-07-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -829,18 +517,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/kdjz05-13am-2ahx2-100319.html</loc>
-    <lastmod>2026-07-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/safi-nails-2-5-x-7-kg-100320.html</loc>
-    <lastmod>2026-07-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://mukarramkebra.github.io/Hardware-Website/product/2-5-x-6-5-kg-bag-nail-safi-100321.html</loc>
     <lastmod>2026-07-28</lastmod>
     <changefreq>weekly</changefreq>
@@ -853,50 +529,8 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/welding-machine-250a-mma-100342.html</loc>
-    <lastmod>2026-08-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://mukarramkebra.github.io/Hardware-Website/product/magnetic-welding-holder-4-50-lbs-100352.html</loc>
     <lastmod>2026-08-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/magnetic-welding-holder-25lbs-100355.html</loc>
-    <lastmod>2026-08-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/welding-machine-350a-mma-100357.html</loc>
-    <lastmod>2026-08-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/magnetic-welding-holder-5-75lbs-100366.html</loc>
-    <lastmod>2026-08-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/plastic-welding-machine-1000w-100378.html</loc>
-    <lastmod>2026-08-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/auto-darkening-welding-helmet-100382.html</loc>
-    <lastmod>2026-08-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/welding-machine-200a-mma-100391.html</loc>
-    <lastmod>2026-10-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -907,31 +541,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/electrical-spray-gun-45w-100401.html</loc>
-    <lastmod>2026-08-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://mukarramkebra.github.io/Hardware-Website/product/riveter-gun-mt311m-100421.html</loc>
-    <lastmod>2026-08-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/tap-and-die-set-12-pcs-set-100430.html</loc>
-    <lastmod>2026-08-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/spring-clamp-6-100431.html</loc>
-    <lastmod>2026-08-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/tweezer-pointed-anti-static-100438.html</loc>
     <lastmod>2026-08-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -1573,12 +1183,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/pvc-black-pipe-100575.html</loc>
-    <lastmod>2026-08-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://mukarramkebra.github.io/Hardware-Website/product/ch68-cp-black-knob-100623.html</loc>
     <lastmod>2026-08-04</lastmod>
     <changefreq>weekly</changefreq>
@@ -1964,12 +1568,6 @@
   </url>
   <url>
     <loc>https://mukarramkebra.github.io/Hardware-Website/product/pin-3-8-e300-100694.html</loc>
-    <lastmod>2026-08-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/angle-grinder-4-1010w-100703.html</loc>
     <lastmod>2026-08-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -2431,12 +2029,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/horse-shower-100821.html</loc>
-    <lastmod>2026-08-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://mukarramkebra.github.io/Hardware-Website/product/steering-cover-311-red-100823.html</loc>
     <lastmod>2026-08-05</lastmod>
     <changefreq>weekly</changefreq>
@@ -2546,126 +2138,6 @@
   </url>
   <url>
     <loc>https://mukarramkebra.github.io/Hardware-Website/product/castor-wheel-2-grey-swivel-bolt-brake-200-pcs-ctn-100869.html</loc>
-    <lastmod>2026-08-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/castor-wheel-2-swivel-brake-100870.html</loc>
-    <lastmod>2026-08-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/bed-hinges-6-heavy-duty-50-set-box-100871.html</loc>
-    <lastmod>2026-08-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/tv-disk-10-25cm-heavy-25pcs-ctn-100872.html</loc>
-    <lastmod>2026-08-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/tv-disk-8-20cm-heavy-25pcs-ctn-100873.html</loc>
-    <lastmod>2026-08-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/tb2-tower-bolt-light-100pcs-pkt-100874.html</loc>
-    <lastmod>2026-08-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/tb1-tower-bolt-balut-100pcs-pkt-100875.html</loc>
-    <lastmod>2026-08-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/hk5-long-cloth-hook-100876.html</loc>
-    <lastmod>2026-08-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/hk4-single-cloth-hook-100878.html</loc>
-    <lastmod>2026-08-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/hk1-cloth-hook-100879.html</loc>
-    <lastmod>2026-08-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/ml007s-2-drawing-basket-580x460x135h-100880.html</loc>
-    <lastmod>2026-08-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/ml007s-1-drawing-basket-580x960x135h-100881.html</loc>
-    <lastmod>2026-08-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/g029-right-pants-rack-100882.html</loc>
-    <lastmod>2026-08-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/g029-left-pants-rack-100883.html</loc>
-    <lastmod>2026-08-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/g016-wardrobe-lift-830-1150-100884.html</loc>
-    <lastmod>2026-08-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/g009-clothes-holder-plastic-light-100885.html</loc>
-    <lastmod>2026-08-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/et055-extendable-trouser-rack-460x668x85-100886.html</loc>
-    <lastmod>2026-08-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/et030-extendable-tie-rack-440x135x75-100887.html</loc>
-    <lastmod>2026-08-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/ff2-joining-device-pin-type-fa002-taiwan-100set-pkt-1000set-box-100888.html</loc>
-    <lastmod>2026-08-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/ff1-joining-device-plate-type-fa001-china-100set-pkt-1000-set-box-100889.html</loc>
-    <lastmod>2026-08-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/ff1-joining-device-plate-type-fa001-taiwan-100set-pkt-1000-set-box-100890.html</loc>
     <lastmod>2026-08-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -2865,12 +2337,6 @@
   <url>
     <loc>https://mukarramkebra.github.io/Hardware-Website/product/drawer-lock-gold-100923.html</loc>
     <lastmod>2026-08-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/hanging-sliding-wheel-for-aluminium-100924.html</loc>
-    <lastmod>2026-08-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -3103,24 +2569,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/fita-50mtr-100963.html</loc>
-    <lastmod>2026-08-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/fita-30mtr-100964.html</loc>
-    <lastmod>2026-08-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/measuring-tape-5mtr-100965.html</loc>
-    <lastmod>2026-08-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://mukarramkebra.github.io/Hardware-Website/product/white-steel-nail-lw-100966.html</loc>
     <lastmod>2026-08-06</lastmod>
     <changefreq>weekly</changefreq>
@@ -3134,174 +2582,6 @@
   </url>
   <url>
     <loc>https://mukarramkebra.github.io/Hardware-Website/product/shower-with-stand-100970.html</loc>
-    <lastmod>2026-08-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/pump-qdp-550b-3-4hp-no-warranty-100971.html</loc>
-    <lastmod>2026-08-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/pump-qdp-750b-1hp-no-warranty-100972.html</loc>
-    <lastmod>2026-08-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/pump-qdp-400b-1-2hp-no-warranty-100973.html</loc>
-    <lastmod>2026-08-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/automatic-control-watch-100974.html</loc>
-    <lastmod>2026-08-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/automatic-control-itrust-100975.html</loc>
-    <lastmod>2026-08-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/water-pump-1-hp-no-warranty-100976.html</loc>
-    <lastmod>2026-08-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/water-pump-1-2-hp-no-warranty-100977.html</loc>
-    <lastmod>2026-08-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/horse-wash-basin-100980.html</loc>
-    <lastmod>2026-08-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/brass-tee-100991.html</loc>
-    <lastmod>2026-08-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/malleable-nipple-2-100992.html</loc>
-    <lastmod>2026-08-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/malleable-plug-1-2-100993.html</loc>
-    <lastmod>2026-08-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/diamond-disc-4-5-100994.html</loc>
-    <lastmod>2026-08-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/diamond-disc-4-100995.html</loc>
-    <lastmod>2026-08-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/paint-brush-730-100996.html</loc>
-    <lastmod>2026-08-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/flannel-cloth-100997.html</loc>
-    <lastmod>2026-08-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/white-mull-cloth-100998.html</loc>
-    <lastmod>2026-08-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/ceiling-brush-100999.html</loc>
-    <lastmod>2026-08-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/roller-sleeves-oil-4-101000.html</loc>
-    <lastmod>2026-08-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/roller-sleeves-emul-4-101001.html</loc>
-    <lastmod>2026-08-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/radiator-roller-oil-4-101002.html</loc>
-    <lastmod>2026-08-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/radiator-roller-emul-4-101003.html</loc>
-    <lastmod>2026-08-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/rainbow-oil-4-retail-101004.html</loc>
-    <lastmod>2026-08-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/rainbow-oil-6-101005.html</loc>
-    <lastmod>2026-08-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/rainbow-oil-9-101006.html</loc>
-    <lastmod>2026-08-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/emulsion-rainbow-4-101007.html</loc>
-    <lastmod>2026-08-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/emulsion-rainbow-6-101008.html</loc>
-    <lastmod>2026-08-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/emulsion-itrust-9-101009.html</loc>
-    <lastmod>2026-08-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/emulsion-deer-10-101010.html</loc>
     <lastmod>2026-08-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -3326,30 +2606,6 @@
   </url>
   <url>
     <loc>https://mukarramkebra.github.io/Hardware-Website/product/retail-lock-693-cld-101014.html</loc>
-    <lastmod>2026-08-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/l-corner-101015.html</loc>
-    <lastmod>2026-08-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/chisel-grip-flat-101016.html</loc>
-    <lastmod>2026-08-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/chisel-grip-point-101017.html</loc>
-    <lastmod>2026-08-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/go-thru-scr-drvr-8-101018.html</loc>
     <lastmod>2026-08-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -3476,12 +2732,6 @@
   </url>
   <url>
     <loc>https://mukarramkebra.github.io/Hardware-Website/product/kmr02-12-101046.html</loc>
-    <lastmod>2026-08-07</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/kmr12-101047.html</loc>
     <lastmod>2026-08-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -3655,67 +2905,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/142-black-gold-101127.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/surface-scraper-movable-101128.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/surface-scraper-fixed-101129.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/4-pc-scraper-set-101130.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/masonry-trowel-u-type-101131.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/masonry-trowel-plain-101132.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/measuring-tape-7-5mtr-101133.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://mukarramkebra.github.io/Hardware-Website/product/measuring-tape-3mtr-101134.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/toilet-seat-101135.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/pu-wheel-with-red-rim-101145.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/hoese-single-hole-101146.html</loc>
     <lastmod>2026-08-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -3733,61 +2923,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/filter-plastic-body-101149.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://mukarramkebra.github.io/Hardware-Website/product/computer-cylinder-nickel-101152.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/drawer-slide-silver-101153.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/175-black-gold-101154.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/claw-hammer-steel-101155.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/g-i-hex-nut-101157.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/pick-head-only-a-101158.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/horse-wall-sink-101159.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/drawer-slides-white-101160.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/filter-ceramic-101161.html</loc>
     <lastmod>2026-08-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -3811,61 +2947,13 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/chrome-elbow-101167.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/brass-reducer-101168.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://mukarramkebra.github.io/Hardware-Website/product/computer-cylinder-brass-101169.html</loc>
     <lastmod>2026-08-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/104-black-gold-101170.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/claw-hammer-wood-101171.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/flat-bolt-washer-101172.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/tire-pneumatic-blue-101173.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://mukarramkebra.github.io/Hardware-Website/product/tarpaulin-101174.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/small-shovel-101175.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/water-filter-ss-green-101176.html</loc>
     <lastmod>2026-08-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -3883,55 +2971,13 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/chrome-tee-101181.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/shovel-eps-small-head-101182.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/pick-head-only-101183.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/door-hinges-black-101184.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/175-silver-gold-101185.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://mukarramkebra.github.io/Hardware-Website/product/claw-hammer-fibre-101186.html</loc>
     <lastmod>2026-08-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/g-i-thread-bar-101187.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://mukarramkebra.github.io/Hardware-Website/product/ppr-female-elbow-brass-itrust-101191.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/water-filter-ss-blue-101196.html</loc>
     <lastmod>2026-08-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -3961,49 +3007,13 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/shovel-square-metal-101202.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://mukarramkebra.github.io/Hardware-Website/product/cylinder-chrome-60mm-101203.html</loc>
     <lastmod>2026-08-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/door-hinges-gold-101204.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/502-black-gold-101205.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://mukarramkebra.github.io/Hardware-Website/product/rubber-hammer-green-101206.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/wheel-barrow-yellow-with-pu-yellow-tire-101208.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/filter-faucet-101209.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/water-filter-wf-10a-101211.html</loc>
     <lastmod>2026-08-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -4027,31 +3037,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/chrome-converter-101216.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/brass-nipple-101217.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/shovel-metal-big-head-101218.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://mukarramkebra.github.io/Hardware-Website/product/lock-body-45mm-chrome-101219.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/508-copper-101220.html</loc>
     <lastmod>2026-08-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -4063,37 +3049,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/teflon-tape-agile-retail-101222.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/wheelbarrow-yellow-blue-tire-101223.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/garden-rake-fan-101224.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://mukarramkebra.github.io/Hardware-Website/product/rubber-hammer-black-101225.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/trolley-tire-wheel-pu-101226.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/142-silver-101227.html</loc>
     <lastmod>2026-08-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -4117,115 +3073,13 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/scraper-itrust-101231.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/trowel-square-101232.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/trowel-round-101233.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/tile-cutter-machine-101234.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/tile-cutter-hndl-101235.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/scaffolding-wheel-stem-type-101242.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/wheel-only-101243.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/caster-brake-np-101244.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/wheel-pipe-type-6-101245.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/caster-ball-type-2-101246.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/reflective-tape-2-101247.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/mq-40-101248.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/chrome-reducer-101249.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/silicone-trust-101250.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://mukarramkebra.github.io/Hardware-Website/product/ppr-female-union-101251.html</loc>
     <lastmod>2026-08-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/silicone-g-seal-101252.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://mukarramkebra.github.io/Hardware-Website/product/cylinder-gold-101253.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/trust-wash-basin-101254.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/water-filter-wf10c-101255.html</loc>
     <lastmod>2026-08-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -4249,37 +3103,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/trust-shower-101259.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/chrome-extension-101261.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/chrome-nipple-101262.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/brass-elbow-101263.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://mukarramkebra.github.io/Hardware-Website/product/lock-body-45mm-gold-101264.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/175-gold-101265.html</loc>
     <lastmod>2026-08-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -4291,25 +3115,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/v-tex-101267.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/wheel-barrow-green-with-pu-tire-101268.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://mukarramkebra.github.io/Hardware-Website/product/shower-head-square-101269.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/water-filter-wf10c2-101270.html</loc>
     <lastmod>2026-08-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -4327,37 +3133,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/trust-single-hole-101273.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/chrome-plug-101275.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/brass-extension-1-m-f-101276.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/shovel-fiber-yellow-101277.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://mukarramkebra.github.io/Hardware-Website/product/lock-body-25mm-chrome-101278.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/501-silver-101279.html</loc>
     <lastmod>2026-08-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -4369,25 +3145,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/coach-screw-101281.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/anchor-with-bolt-101282.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://mukarramkebra.github.io/Hardware-Website/product/shower-head-round-101283.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/water-filter-wf10c3-101284.html</loc>
     <lastmod>2026-08-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -4405,49 +3163,13 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/trust-long-neck-101287.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/trust-wall-sink-101288.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://mukarramkebra.github.io/Hardware-Website/product/trust-ppr-female-tee-brass-101290.html</loc>
     <lastmod>2026-08-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/brass-tank-connector-retail-101291.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/502-gold-101292.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://mukarramkebra.github.io/Hardware-Website/product/sledge-hammer-fibre-101293.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/wheelbarrow-green-101294.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/core-healthy-life-101295.html</loc>
     <lastmod>2026-08-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -4465,55 +3187,13 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/blue-wash-basin-101298.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://mukarramkebra.github.io/Hardware-Website/product/trust-ppr-elbow-3-4-101299.html</loc>
     <lastmod>2026-08-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/brass-tank-nipple-101300.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/hoe-metal-101301.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/108-copper-101302.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://mukarramkebra.github.io/Hardware-Website/product/stoning-hammer-steel-101303.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/two-wheel-trolley-101304.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/agile-shower-mixer-101305.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/core-ceramic-open-end-101306.html</loc>
     <lastmod>2026-08-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -4537,91 +3217,13 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/rake-zigzag-101310.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/505-gold-101311.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://mukarramkebra.github.io/Hardware-Website/product/stoning-hammer-wood-101312.html</loc>
     <lastmod>2026-08-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/wheel-support-green-101313.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/foam-spray-agile-101314.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/core-aqua-101315.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://mukarramkebra.github.io/Hardware-Website/product/filter-valve-101316.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/blue-shower-101317.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/508-gold-101318.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/stoning-hammer-fiber-101319.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/inner-tube-for-tire-big-101320.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/foam-spray-big-101321.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/core-thread-101322.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/blue-wall-sink-101323.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/white-steel-nail-2-50-box-ctn-101324.html</loc>
     <lastmod>2026-08-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -4639,31 +3241,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/horse-wall-sink-101327.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/filter-ceramic-101328.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/teflon-tape-agile-retail-101329.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://mukarramkebra.github.io/Hardware-Website/product/safi-nails-2-x-12-x-8-kg-101330.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/brass-tank-connector-retail-101331.html</loc>
     <lastmod>2026-08-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -4675,235 +3253,13 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/foam-spray-small-101333.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/core-orange-101334.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://mukarramkebra.github.io/Hardware-Website/product/safety-valve-101335.html</loc>
     <lastmod>2026-08-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/wash-basin-green-101336.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/grd-rake-plastic-101337.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/142-copper-101338.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/trolley-wheel-air-101339.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/silver-grey-36-101340.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/core-blue-101341.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://mukarramkebra.github.io/Hardware-Website/product/swing-valve-2-101342.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/wall-sink-green-101343.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/garden-rake-metal-101344.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/107-silver-gold-101345.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/tire-with-inner-tube-101346.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/white-40-101347.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/chrome-tube-heavy-101348.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/core-berry-101349.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/single-hole-green-101350.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/122-copper-101351.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/gloss-black-39-101352.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/core-red-101353.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/round-wash-basin-101354.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/104-silver-gold-101355.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/red-suzuki-131-101356.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/core-mesh-10-101357.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/round-wall-sink-101358.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/108-silver-gold-101359.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/double-side-tape-1-101360.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/green-37-101361.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/core-carbon-101362.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/round-shower-101363.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/175-silver-101364.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/blue-21-101365.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/core-jumbo-carbon-101366.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/round-single-hole-101367.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/shower-green-101368.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/122-black-gold-101369.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/matt-white-1007-101370.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/core-filter-fylene-101371.html</loc>
     <lastmod>2026-08-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -4921,175 +3277,13 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/orange-wash-basin-101374.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/122-gold-101375.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/staple-pin-reader-8-mm-101376.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/staple-pin-9040-101377.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/staple-pin-9030-101378.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/matt-black-04-101379.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/orange-wall-sink-101380.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/107-silver-101381.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/mission-brown-29-101382.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/orange-shower-101383.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/107-gold-101384.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/lacquer-clear-190-101385.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/orange-single-hole-101386.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/142-gold-101387.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/gold-35-101388.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/one-knob-triangle-101389.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/104-gold-101390.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/orange-14-101391.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://mukarramkebra.github.io/Hardware-Website/product/ppr-male-adaptor-3-4-era-101392.html</loc>
     <lastmod>2026-08-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/water-softener-short-101393.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/faucet-white-101394.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://mukarramkebra.github.io/Hardware-Website/product/era-ppr-female-elbow-brass-101395.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/water-softener-long-101398.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/faucet-black-101399.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/flexible-spout-101402.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/spout-white-101403.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/spare-spout-101406.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/mixer-brass-cartridge-101409.html</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/ceramic-cartridge-40mm-101412.html</loc>
     <lastmod>2026-08-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -5126,12 +3320,6 @@
   </url>
   <url>
     <loc>https://mukarramkebra.github.io/Hardware-Website/product/2-5-x-6-5-kg-bag-nail-safi-101426.html</loc>
-    <lastmod>2026-08-09</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/horse-wall-sink-101427.html</loc>
     <lastmod>2026-08-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -5186,12 +3374,6 @@
   </url>
   <url>
     <loc>https://mukarramkebra.github.io/Hardware-Website/product/long-nipple-101436.html</loc>
-    <lastmod>2026-08-09</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/faucet-white-101437.html</loc>
     <lastmod>2026-08-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -5679,90 +3861,6 @@
   <url>
     <loc>https://mukarramkebra.github.io/Hardware-Website/product/edon-gasoline-generator-pt-950-101580.html</loc>
     <lastmod>2026-08-13</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/torin-big-red-hydraulic-bottle-jack-101581.html</loc>
-    <lastmod>2026-08-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/torin-big-red-hydraulic-trolley-floor-jack-3-ton-101582.html</loc>
-    <lastmod>2026-08-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/torin-big-red-hydraulic-engine-hoist-crane-2-ton-101586.html</loc>
-    <lastmod>2026-08-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/torin-big-red-hydraulic-transmission-jack-0-5-ton-101587.html</loc>
-    <lastmod>2026-08-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/torin-big-red-pneumatic-air-hydraulic-jack-3-ton-101589.html</loc>
-    <lastmod>2026-08-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/torin-big-red-screw-jack-101590.html</loc>
-    <lastmod>2026-08-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/torin-big-red-off-road-farm-jack-101591.html</loc>
-    <lastmod>2026-08-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/torin-big-red-1-5-ton-aluminum-racing-jack-t815018bl-101592.html</loc>
-    <lastmod>2026-08-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/torin-big-red-heavy-duty-garage-jack-101593.html</loc>
-    <lastmod>2026-08-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/torin-big-red-toe-jack-101594.html</loc>
-    <lastmod>2026-08-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/torin-big-red-hydraulic-ram-101595.html</loc>
-    <lastmod>2026-08-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/torin-big-red-hydraulic-log-splitter-101596.html</loc>
-    <lastmod>2026-08-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/torin-big-red-wheel-dolly-101597.html</loc>
-    <lastmod>2026-08-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mukarramkebra.github.io/Hardware-Website/product/torin-big-red-hydraulic-shop-press-101598.html</loc>
-    <lastmod>2026-08-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
