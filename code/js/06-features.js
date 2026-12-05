@@ -105,7 +105,7 @@ function closeWishlist() {
 function shareProduct(id) {
   var p = getAllProducts().find(function(x){ return x.id === id; });
   if (!p) return;
-  var url = 'https://mukarramkebra.github.io/Hardware-Website/';
+  var url = 'https://expertshardware.com/';
   var msg = '🔧 *' + p.name + '*\n💰 ' + p.price.toFixed(3) + ' KWD\n\nCheck it out at Expert Hardware, Kuwait:\n' + url;
   window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
 }
