@@ -66,6 +66,21 @@ async function sbGet(SB_URL, SB_KEY, query) {
   return res.json();
 }
 
+// Paged fetch. Supabase caps a single REST response at 1000 rows, so a plain
+// sbGet silently truncates any table larger than that (expert_products has
+// ~1600 rows here, expert_stock ~1700). `orderCol` gives a stable page order.
+async function sbGetAll(SB_URL, SB_KEY, query, orderCol) {
+  const PAGE = 1000;
+  const sep = query.includes('?') ? '&' : '?';
+  const all = [];
+  for (let offset = 0; ; offset += PAGE) {
+    const page = await sbGet(SB_URL, SB_KEY,
+      query + sep + 'order=' + orderCol + '.asc&limit=' + PAGE + '&offset=' + offset);
+    all.push(...page);
+    if (page.length < PAGE) return all;
+  }
+}
+
 // Soft wrapper: for tables whose absence shouldn't kill the whole regen
 // (reviews, aux settings), log the error and fall back to an empty value.
 // Hard-failing on these would mean one 5xx on a non-essential table silently
@@ -106,10 +121,10 @@ async function loadData() {
   // sitemap updates.
   const [products, photos, hidden, stock, reviews, settings] = await Promise.all([
     // Shared Supabase project: auto-parts uses IDs 1006-4680, so keep only this store's (base < 1000, catalog >= 100000).
-    sbGet(SB_URL, SB_KEY, 'expert_products?select=id,name,category,price,img_url,hidden,description,created_at&or=(id.lt.1000,id.gte.100000)'),
-    sbGet(SB_URL, SB_KEY, 'expert_photos?select=product_id,img_url'),
-    sbGet(SB_URL, SB_KEY, 'expert_hidden?select=product_id'),
-    sbGet(SB_URL, SB_KEY, 'expert_stock?select=product_id,qty'),
+    sbGetAll(SB_URL, SB_KEY, 'expert_products?select=id,name,category,price,img_url,hidden,description,created_at&or=(id.lt.1000,id.gte.100000)', 'id'),
+    sbGetAll(SB_URL, SB_KEY, 'expert_photos?select=product_id,img_url', 'product_id'),
+    sbGetAll(SB_URL, SB_KEY, 'expert_hidden?select=product_id', 'product_id'),
+    sbGetAll(SB_URL, SB_KEY, 'expert_stock?select=product_id,qty', 'product_id'),
     sbGetSoft(SB_URL, SB_KEY, 'expert_reviews?select=product_id,rating', []),
     sbGetSoft(SB_URL, SB_KEY, 'expert_settings?key=in.(sku_map,brand_map,product_keywords,hidden_prices,product_variants,cat_hidden)&select=key,value', [])
   ]);
