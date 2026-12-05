@@ -6,8 +6,8 @@ const UL  = (id) => `Bahar-Products/SKU-${String(id).padStart(4,'0')}.jpg`;  // 
 // This runs on every page load and shows a "closed" overlay if the flag is set.
 (async function checkSiteStatus() {
   try {
-    const SB_URL_CHK = 'https://qhebhvllkovfbkqrcnmm.supabase.co';
-    const SB_KEY_CHK = atob('c2JfcHVibGlzaGFibGVfakN3cnAteTE2VFdWblg4QWszcjFtd19laEtBU2lwZA==');
+    const SB_URL_CHK = 'https://gkrbezyoavjblqeikuat.supabase.co';
+    const SB_KEY_CHK = atob('c2JfcHVibGlzaGFibGVfa0FFVEtDNlo5dWw0cmgxeXJQb05RQV9MMGtkcEdaVw==');
     const res = await fetch(SB_URL_CHK + '/rest/v1/expert_settings?key=eq.site_disabled&select=value', {
       headers: { 'apikey': SB_KEY_CHK, 'Authorization': 'Bearer ' + SB_KEY_CHK }
     });
@@ -41,8 +41,8 @@ const UL  = (id) => `Bahar-Products/SKU-${String(id).padStart(4,'0')}.jpg`;  // 
 // from admin without touching code or redeploying.
 (async function applySEOSettings() {
   try {
-    const SB_URL_CHK = 'https://qhebhvllkovfbkqrcnmm.supabase.co';
-    const SB_KEY_CHK = atob('c2JfcHVibGlzaGFibGVfakN3cnAteTE2VFdWblg4QWszcjFtd19laEtBU2lwZA==');
+    const SB_URL_CHK = 'https://gkrbezyoavjblqeikuat.supabase.co';
+    const SB_KEY_CHK = atob('c2JfcHVibGlzaGFibGVfa0FFVEtDNlo5dWw0cmgxeXJQb05RQV9MMGtkcEdaVw==');
     const res = await fetch(SB_URL_CHK + '/rest/v1/expert_settings?key=eq.seo_settings&select=value', {
       headers: { 'apikey': SB_KEY_CHK, 'Authorization': 'Bearer ' + SB_KEY_CHK }
     });
@@ -89,8 +89,8 @@ function getProductSku(id) {
 }
 
 // ── SUPABASE CONFIG ───────────────────────────────────────────────────────
-const SB_URL = 'https://qhebhvllkovfbkqrcnmm.supabase.co';
-const SB_KEY = atob('c2JfcHVibGlzaGFibGVfakN3cnAteTE2VFdWblg4QWszcjFtd19laEtBU2lwZA==');
+const SB_URL = 'https://gkrbezyoavjblqeikuat.supabase.co';
+const SB_KEY = atob('c2JfcHVibGlzaGFibGVfa0FFVEtDNlo5dWw0cmgxeXJQb05RQV9MMGtkcEdaVw==');
 const SB_H   = { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY };
 
 // ── SUPABASE FETCH WRAPPER ────────────────────────────────────────────────
@@ -232,7 +232,9 @@ async function loadSBData() {
   // (2.6MB — the plain-URL photos are only ~3KB), and the side banners. Those
   // are now fetched AFTER the grid has rendered (see the end of this function);
   // returning visitors already have the photos from localStorage.
-  const productsP = sbFetchAllWithRetry(SB_URL + '/rest/v1/expert_products?select=*', SB_H);
+  // This Supabase project is shared with the auto-parts store (IDs 1006-4680);
+  // only this store's IDs (base products < 1000, catalog >= 100000) belong here.
+  const productsP = sbFetchAllWithRetry(SB_URL + '/rest/v1/expert_products?select=*&or=(id.lt.1000,id.gte.100000)', SB_H);
   const photosP   = sbFetchAll(SB_URL + '/rest/v1/expert_photos?select=product_id,img_url&img_url=not.like.data:*', SB_H);
   // Just the IDs of products whose photo is a base64 upload — ~50 integers,
   // well under a kilobyte, so it rides along in the critical batch while the
@@ -268,7 +270,7 @@ async function loadSBData() {
     window._sbPriceHidden = early('hidden_prices', {});
     if (_customProds.length || !window._sbFeaturedOffers.length) return; // full catalog already won the race, or nothing to show
     var ids = window._sbFeaturedOffers.map(function(o) { return o.id; });
-    var tp = await sbFetch(SB_URL + '/rest/v1/expert_products?select=*&id=in.(' + ids.join(',') + ')', { headers: SB_H });
+    var tp = await sbFetch(SB_URL + '/rest/v1/expert_products?select=*&or=(id.lt.1000,id.gte.100000)&id=in.(' + ids.join(',') + ')', { headers: SB_H });
     if (!tp.error && Array.isArray(tp.data) && tp.data.length && !_customProds.length) {
       _customProds = tp.data.filter(function(r) { return !r.hidden; });
       _invalidateAllProductsCache();

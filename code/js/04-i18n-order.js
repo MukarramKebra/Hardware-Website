@@ -316,7 +316,7 @@ async function saveOrderToSupabase(order) {
 // (supabase/functions/notify-order) so it works the same for every order
 // regardless of who placed it; failures here must never block checkout.
 function notifyOrderByEmail(orderId) {
-  fetch(SB_URL + '/functions/v1/notify-order', {
+  fetch(SB_URL + '/functions/v1/hw-notify-order', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ order_id: orderId })

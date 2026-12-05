@@ -724,7 +724,7 @@ async function saveTeamAccount() {
     : { action: 'create', username: username, display_name: displayName, permissions: perms };
   if (password) body.password = password;
 
-  var res = await sbFetch(SB_URL + '/functions/v1/admin-manage-accounts', {
+  var res = await sbFetch(SB_URL + '/functions/v1/hw-admin-manage-accounts', {
     method: 'POST', headers: SB_HDRS, body: JSON.stringify(body)
   });
   if (res.error || !res.data || !res.data.ok) { showToast('Failed to save — that username may already be taken'); return; }
@@ -734,7 +734,7 @@ async function saveTeamAccount() {
 }
 
 async function loadTeamAccounts() {
-  var res = await sbFetch(SB_URL + '/functions/v1/admin-manage-accounts', {
+  var res = await sbFetch(SB_URL + '/functions/v1/hw-admin-manage-accounts', {
     method: 'POST', headers: SB_HDRS, body: JSON.stringify({ action: 'list' })
   });
   _teamAccounts = (res.data && Array.isArray(res.data.accounts)) ? res.data.accounts : [];
@@ -764,7 +764,7 @@ function renderTeamAccountsList() {
 
 async function deleteTeamAccount(id) {
   if (!confirm('Delete this team account? They will no longer be able to log in.')) return;
-  await sbFetch(SB_URL + '/functions/v1/admin-manage-accounts', {
+  await sbFetch(SB_URL + '/functions/v1/hw-admin-manage-accounts', {
     method: 'POST', headers: SB_HDRS, body: JSON.stringify({ action: 'delete', id: id })
   });
   showToast('Account deleted');

@@ -25,7 +25,7 @@
 <body>
   <div class="wrap"><div class="card" id="content"><div class="msg">Loading invoice…</div></div></div>
   <script>
-  var SB_URL = 'https://qhebhvllkovfbkqrcnmm.supabase.co';
+  var SB_URL = 'https://gkrbezyoavjblqeikuat.supabase.co';
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -41,7 +41,7 @@
   if (!id) {
     el.innerHTML = '<div class="msg">Missing order id.</div>';
   } else {
-    fetch(SB_URL + '/functions/v1/order-invoice?id=' + encodeURIComponent(id))
+    fetch(SB_URL + '/functions/v1/hw-order-invoice?id=' + encodeURIComponent(id))
       .then(function(r) { return r.json().then(function(d) { return { ok: r.ok, data: d }; }); })
       .then(function(res) {
         if (!res.ok) {

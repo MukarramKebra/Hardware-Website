@@ -52,8 +52,8 @@
 // SB_URL  = the database address
 // SB_KEY  = the access key (like a password to talk to the database — read-only for public)
 // SB_HDRS = the headers sent with every database request (authentication)
-const SB_URL  = 'https://qhebhvllkovfbkqrcnmm.supabase.co';
-const SB_KEY  = atob('c2JfcHVibGlzaGFibGVfakN3cnAteTE2VFdWblg4QWszcjFtd19laEtBU2lwZA==');
+const SB_URL  = 'https://gkrbezyoavjblqeikuat.supabase.co';
+const SB_KEY  = atob('c2JfcHVibGlzaGFibGVfa0FFVEtDNlo5dWw0cmgxeXJQb05RQV9MMGtkcEdaVw==');
 // Mutated in place by setAdminSession()/clearAdminSession() (js/03-auth.js)
 // once logged in — every write in this admin panel sends this same object
 // as its headers, so that's what makes them all authenticated.
@@ -261,7 +261,8 @@ async function loadFromSupabase() {
   // cap. One key=in.(...) request returns all of them in a single trip.
   const [s, c, h, cb, st] = await Promise.all([
     sbFetchAll(SB_URL + '/rest/v1/expert_stock?select=*',          SB_HDRS),
-    sbFetchAll(SB_URL + '/rest/v1/expert_products?select=*',       SB_HDRS),
+    // Shared project: only this store's IDs (base < 1000, catalog >= 100000); auto-parts uses 1006-4680.
+    sbFetchAll(SB_URL + '/rest/v1/expert_products?select=*&or=(id.lt.1000,id.gte.100000)', SB_HDRS),
     sbFetchAll(SB_URL + '/rest/v1/expert_hidden?select=product_id',SB_HDRS),
     sbFetchAll(SB_URL + '/rest/v1/expert_cat_bgs?select=*',        SB_HDRS),
     sbFetch(SB_URL + '/rest/v1/expert_settings?key=in.(sku_map,brand_map,multi_cats,ignored_alerts,product_keywords,hidden_prices,qty_limits,product_variants,cat_labels,cat_order,cat_hidden,custom_hidden_cats,custom_visible_cats)&select=key,value', { headers: SB_HDRS })

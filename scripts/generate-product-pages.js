@@ -105,7 +105,8 @@ async function loadData() {
   // the catalog, so one flaky aux query shouldn't block a whole day of
   // sitemap updates.
   const [products, photos, hidden, stock, reviews, settings] = await Promise.all([
-    sbGet(SB_URL, SB_KEY, 'expert_products?select=id,name,category,price,img_url,hidden,description,created_at'),
+    // Shared Supabase project: auto-parts uses IDs 1006-4680, so keep only this store's (base < 1000, catalog >= 100000).
+    sbGet(SB_URL, SB_KEY, 'expert_products?select=id,name,category,price,img_url,hidden,description,created_at&or=(id.lt.1000,id.gte.100000)'),
     sbGet(SB_URL, SB_KEY, 'expert_photos?select=product_id,img_url'),
     sbGet(SB_URL, SB_KEY, 'expert_hidden?select=product_id'),
     sbGet(SB_URL, SB_KEY, 'expert_stock?select=product_id,qty'),

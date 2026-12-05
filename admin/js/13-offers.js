@@ -9,7 +9,7 @@
 // ADMIN_SEND_TOKEN that the operator pasted in and that sat in this browser's
 // localStorage indefinitely with no expiry; that's gone now.
 
-var OFFERS_FN_URL = SB_URL + '/functions/v1/send-offers';
+var OFFERS_FN_URL = SB_URL + '/functions/v1/hw-send-offers';
 
 function initOffersTab() {
   offToggleMode();
