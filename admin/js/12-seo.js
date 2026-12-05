@@ -1,6 +1,6 @@
 // ── SEO SETTINGS ─────────────────────────────────────────────────────────────
 // Lets the owner/admin edit the site's Google search title/description/keywords
-// without touching code. Stored in Supabase (expert_settings, key 'seo_settings')
+// without touching code. Stored in Supabase (expert_settings, key 'hw_seo_settings' — the auto-parts store sharing this project owns plain 'seo_settings')
 // and read by the storefront on every page load — same key-value pattern already
 // used for sku_map / brand_map / site_disabled.
 var _seoDefaults = {
@@ -10,7 +10,7 @@ var _seoDefaults = {
 };
 
 async function loadSEOSettings() {
-  var res = await sbFetch(SB_URL + '/rest/v1/expert_settings?key=eq.seo_settings&select=value', { headers: SB_HDRS });
+  var res = await sbFetch(SB_URL + '/rest/v1/expert_settings?key=eq.hw_seo_settings&select=value', { headers: SB_HDRS });
   var seo = _seoDefaults;
   if (!res.error && Array.isArray(res.data) && res.data[0] && res.data[0].value) {
     try { seo = Object.assign({}, _seoDefaults, JSON.parse(res.data[0].value)); } catch(e) {}
@@ -39,7 +39,7 @@ async function saveSEOSettings() {
   var res = await sbFetch(SB_URL + '/rest/v1/expert_settings', {
     method: 'POST',
     headers: Object.assign({}, SB_HDRS, { 'Prefer': 'resolution=merge-duplicates' }),
-    body: JSON.stringify([{ key: 'seo_settings', value: value }])
+    body: JSON.stringify([{ key: 'hw_seo_settings', value: value }])
   });
   showToast(res.error ? 'Failed to save SEO settings' : 'SEO settings saved — live on the site now ✅');
 }

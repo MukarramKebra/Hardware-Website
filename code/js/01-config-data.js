@@ -43,7 +43,7 @@ const UL  = (id) => `Bahar-Products/SKU-${String(id).padStart(4,'0')}.jpg`;  // 
   try {
     const SB_URL_CHK = 'https://gkrbezyoavjblqeikuat.supabase.co';
     const SB_KEY_CHK = atob('c2JfcHVibGlzaGFibGVfa0FFVEtDNlo5dWw0cmgxeXJQb05RQV9MMGtkcEdaVw==');
-    const res = await fetch(SB_URL_CHK + '/rest/v1/expert_settings?key=eq.seo_settings&select=value', {
+    const res = await fetch(SB_URL_CHK + '/rest/v1/expert_settings?key=eq.hw_seo_settings&select=value', {
       headers: { 'apikey': SB_KEY_CHK, 'Authorization': 'Bearer ' + SB_KEY_CHK }
     });
     if (!res.ok) return;
