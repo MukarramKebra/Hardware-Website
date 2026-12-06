@@ -38,11 +38,22 @@ function productLinks(html) {
 }
 
 (async () => {
+  // Categories are discovered recursively: sub-categories (e.g. tls/cordless-tools/20vmax)
+  // are only linked from their parent's page, never from the homepage, so a homepage-only
+  // list silently misses whole ranges (this is how the DCK cordless tools were missed).
   const home = await get(BASE);
-  const cats = new Set([...home.matchAll(/href="(https:\/\/epsilonhardware\.com\/product\/[^"#?]+\.html)"/g)].map((m) => m[1]));
-  console.log('categories found:', cats.size);
-
+  const catRe = /href="(https:\/\/epsilonhardware\.com\/product\/[^"#?]+\.html)(?:\?[^"]*)?"/g;
+  const cats = new Set([...home.matchAll(catRe)].map((m) => m[1]));
+  const queue = [...cats];
   const urls = new Set();
+  for (let qi = 0; qi < queue.length; qi++) {
+    await sleep(DELAY_MS);
+    const html = await get(queue[qi]);
+    if (!html) continue;
+    for (const m of html.matchAll(catRe)) if (!cats.has(m[1])) { cats.add(m[1]); queue.push(m[1]); }
+  }
+  console.log('categories found (recursive):', cats.size);
+
   for (const cat of cats) {
     for (let p = 1; p <= 60; p++) {
       await sleep(DELAY_MS);
