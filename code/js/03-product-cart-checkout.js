@@ -710,11 +710,14 @@ function handleCheckoutSubmit() {
     'Please confirm my order. Thank you!'
   ].filter(l => l !== null).join('\n');
 
-  // Deduct stock
-  deductStock(cart);
+  // Stock is NOT deducted here any more: the order starts as "pending" and the admin's
+  // admin_update_order_status RPC takes the units off stock when it becomes Confirmed or
+  // Delivered (and shows them as "pending" in the admin Inventory until then).
+  // `id` is saved on each item so that RPC knows exactly which product to deduct —
+  // SKUs can't be used for that because they're editable labels.
 
   // Save order to Supabase (fire-and-forget — see orderId comment above)
-  saveOrderToSupabase({ id: orderId, short_code: orderCode, name, phone, email, address: isPickup ? 'PICK UP' : address, notes, items: cart.map(c=>({name:c.name,sku:c.sku||getProductSku(c.id),qty:c.qty,price:c.price})), total });
+  saveOrderToSupabase({ id: orderId, short_code: orderCode, name, phone, email, address: isPickup ? 'PICK UP' : address, notes, items: cart.map(c=>({id:c.id,name:c.name,sku:c.sku||getProductSku(c.id),qty:c.qty,price:c.price})), total });
 
   // Open WhatsApp
   window.open('https://wa.me/96597656372?text=' + encodeURIComponent(msg), '_blank');

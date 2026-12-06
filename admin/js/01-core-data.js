@@ -325,6 +325,8 @@ async function loadFromSupabase() {
         s.data.forEach(function(r) { stockData[r.product_id] = r.qty; });
         localStorage.setItem('jain_stock', JSON.stringify(stockData));
   }
+  // Units reserved by Pending orders — shown beside the stock box (see loadPendingStock() in 07-orders.js)
+  if (typeof loadPendingStock === 'function') loadPendingStock().then(function(){ if (typeof renderTable === 'function' && document.getElementById('tblBody')) renderTable(); });
 
   // Custom products
   if (c.error) {

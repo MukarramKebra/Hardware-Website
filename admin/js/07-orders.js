@@ -28,6 +28,7 @@ async function loadOrders(showToastMsg) {
   }
   _allOrders = res.data || [];
   console.log('[Admin] Orders loaded:', _allOrders.length, 'rows');
+  loadPendingStock().then(function(){ if (document.getElementById('tblBody')) renderTable(); });
   // Update badge on tab
   var pending = _allOrders.filter(function(o){ return o.status === 'pending'; }).length;
   var badge   = document.getElementById('ordBadge');
@@ -72,7 +73,7 @@ function renderOrdersTab() {
       items = arr.map(function(it){ return '<span style="display:block">• '+encodeHtml(it.name)+' ×'+encodeHtml(Number(it.qty)||0)+' — '+(parseFloat(it.price)||0).toFixed(3)+' KWD</span>'; }).join('');
     } catch(e){ items = encodeHtml(String(o.items||'')); }
     var statusOpts = ['pending','confirmed','delivered','cancelled'];
-    var statusSel  = '<select class="ord-status '+(statusOpts.indexOf(o.status)>-1?o.status:'pending')+'" onchange="updateOrderStatus('+o.id+',this.value,this)">'
+    var statusSel  = '<select class="ord-status '+(statusOpts.indexOf(o.status)>-1?o.status:'pending')+'" onchange="updateOrderStatus(\''+o.id+'\',this.value,this)">'
       + statusOpts.map(function(s){ return '<option value="'+s+'"'+(s===o.status?' selected':'')+'>'+s.charAt(0).toUpperCase()+s.slice(1)+'</option>'; }).join('')
       + '</select>';
     return '<tr>'+
@@ -83,7 +84,7 @@ function renderOrdersTab() {
       '<td><div class="ord-items">'+items+'</div></td>'+
       '<td><span class="ord-total">'+parseFloat(o.total||0).toFixed(3)+'</span></td>'+
       '<td>'+statusSel+'</td>'+
-      '<td><button class="del-btn" onclick="deleteOrder('+o.id+')" title="Delete order"><i class="fa fa-trash"></i></button></td>'+
+      '<td><button class="del-btn" onclick="deleteOrder(\''+o.id+'\')" title="Delete order"><i class="fa fa-trash"></i></button></td>'+
     '</tr>';
   }).join('');
 }
@@ -92,20 +93,49 @@ async function updateOrderStatus(id, newStatus, selectEl) {
   selectEl.className = 'ord-status ' + newStatus;
   var _ord = _allOrders ? _allOrders.find(function(o){return o.id===id;}) : null;
   logAction('status_change', { id:id, oldStatus:_ord?_ord.status:'unknown', newStatus:newStatus });
+  var _prevStatus = _ord ? _ord.status : null;
   if (_ord) _ord.status = newStatus;
   var res = await sbFetch(SB_URL + '/rest/v1/rpc/admin_update_order_status', {
     method: 'POST',
     headers: SB_HDRS,
     body: JSON.stringify({ p_id: id, p_status: newStatus })
   });
-  if (res.error) { showToast('Failed to update status'); return; }
-  var ord = _allOrders.find(function(o){ return o.id === id; });
-  if (ord) ord.status = newStatus;
+  if (res.error) {
+    if (_ord && _prevStatus) { _ord.status = _prevStatus; selectEl.value = _prevStatus; selectEl.className = 'ord-status ' + _prevStatus; }
+    showToast('Failed to update status: ' + res.error);
+    return;
+  }
   // Refresh badge
   var pending = _allOrders.filter(function(o){ return o.status==='pending'; }).length;
   var badge   = document.getElementById('ordBadge');
   if (badge) { badge.textContent = pending; badge.style.display = pending ? 'inline' : 'none'; }
+  // The server deducts stock when an order becomes Confirmed/Delivered and gives it
+  // back when it goes to Pending/Cancelled — pull the new numbers into the inventory.
+  await refreshStockAndPending();
   showToast('Order status updated ✓');
+}
+
+// Units sitting in Pending orders (not yet deducted from stock), per product id.
+// Filled from the admin_pending_stock RPC; shown next to the stock box in Inventory.
+window._pendingStock = window._pendingStock || {};
+async function loadPendingStock() {
+  var res = await sbFetch(SB_URL + '/rest/v1/rpc/admin_pending_stock', { method: 'POST', headers: SB_HDRS, body: '{}' });
+  if (res.error || !Array.isArray(res.data)) return;
+  var m = {};
+  res.data.forEach(function(r){ m[r.product_id] = Number(r.qty) || 0; });
+  window._pendingStock = m;
+}
+// Re-read live stock + pending reservations after an order status change so Inventory
+// matches the server (and a later "Save Changes" can't overwrite the deduction with a stale number).
+async function refreshStockAndPending() {
+  var s = await sbFetchAll(SB_URL + '/rest/v1/expert_stock?select=*', SB_HDRS);
+  if (!s.error && Array.isArray(s.data)) {
+    s.data.forEach(function(r){ stockData[r.product_id] = r.qty; });
+    localStorage.setItem('jain_stock', JSON.stringify(stockData));
+  }
+  await loadPendingStock();
+  if (typeof renderTable === 'function' && document.getElementById('tblBody')) renderTable();
+  if (typeof renderStats === 'function' && document.getElementById('statsGrid')) renderStats();
 }
 
 function _buildOrdersWorkbook() {
@@ -361,7 +391,10 @@ function renderTable() {
       '<td><input class="price-input" id="pi'+p.id+'" type="number" step="0.001" min="0" value="'+((_prodOverrides[p.id]||{}).price!==undefined?(_prodOverrides[p.id].price).toFixed(3):p.price.toFixed(3))+'" oninput="onPriceEdit('+p.id+')" /></td>' +
       '<td>' + (window._hideStockNumbers
         ? '<span class="status-dot"><span class="dot '+dotCls+'"></span>'+status+'</span>'
-        : '<input type="number" class="stock-input '+cls+'" id="si'+p.id+'" value="'+qty+'" min="0" oninput="onStock('+p.id+')" />') + '</td>' +
+        : '<input type="number" class="stock-input '+cls+'" id="si'+p.id+'" value="'+qty+'" min="0" oninput="onStock('+p.id+')" />' +
+          ((window._pendingStock||{})[p.id]
+            ? '<div class="pending-stock" title="Units in Pending orders. They come off stock when the order is Confirmed or Delivered." style="margin-top:3px;font-size:10px;font-weight:800;color:#b45309;background:#fef3c7;border-radius:10px;padding:1px 7px;display:inline-block;white-space:nowrap"><i class="fa fa-clock"></i> '+window._pendingStock[p.id]+' pending</div>'
+            : '')) + '</td>' +
       '<td><span class="status-dot"><span class="dot '+dotCls+'"></span>'+status+'</span></td>' +
       // value = price × qty, so showing it would let a hidden-stock account
       // derive the quantity by dividing — hide it under the same permission

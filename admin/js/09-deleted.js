@@ -227,8 +227,8 @@ function renderDeletedOrdersTab() {
       '<td><div style="font-size:12px;font-weight:700;color:#666">'+delDateStr+'</div>' +
           '<div style="font-size:10px;font-weight:700;color:'+urgency+'">'+daysLeft+' day'+(daysLeft!==1?'s':'')+' left</div></td>' +
       '<td style="white-space:nowrap">' +
-        '<button class="act-btn" style="color:var(--green);border-color:var(--green);margin-right:4px" onclick="restoreOrder('+o.id+')"><i class="fa fa-undo"></i> Restore</button>' +
-        '<button class="del-btn" onclick="permanentDeleteOrder('+o.id+')" title="Delete permanently"><i class="fa fa-times"></i></button>' +
+        '<button class="act-btn" style="color:var(--green);border-color:var(--green);margin-right:4px" onclick="restoreOrder(\''+o.id+'\')"><i class="fa fa-undo"></i> Restore</button>' +
+        '<button class="del-btn" onclick="permanentDeleteOrder(\''+o.id+'\')" title="Delete permanently"><i class="fa fa-times"></i></button>' +
       '</td>' +
     '</tr>';
   }).join('');
