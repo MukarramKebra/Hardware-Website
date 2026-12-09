@@ -2,15 +2,9 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://expertshardware.com/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://expertshardware.com/product/p180-sand-paper-125mm-5-100093.html</loc>
-    <lastmod>2026-07-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://expertshardware.com/product/white-steel-nail-2-50-box-ctn-100201.html</loc>
@@ -523,12 +517,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://expertshardware.com/product/p180-sand-paper-125mm-5-100330.html</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://expertshardware.com/product/magnetic-welding-holder-4-50-lbs-100352.html</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
@@ -561,12 +549,6 @@
   <url>
     <loc>https://expertshardware.com/product/welding-helmet-100439.html</loc>
     <lastmod>2026-08-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://expertshardware.com/product/tap-and-dies-set-21-pcs-set-100444.html</loc>
-    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -680,18 +662,6 @@
   </url>
   <url>
     <loc>https://expertshardware.com/product/p9-60mm-furniture-kitchen-cabinet-support-legs-100pcs-box-100476.html</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://expertshardware.com/product/p7-80mm-furniture-kitchen-cabinet-support-legs-100477.html</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://expertshardware.com/product/p5-furniture-kitchen-cabinet-support-legs-100478.html</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -1923,12 +1893,6 @@
   <url>
     <loc>https://expertshardware.com/product/20v-li-ion-battery-pack-2-0ah-100765.html</loc>
     <lastmod>2026-08-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://expertshardware.com/product/digital-caliper-0-150mm-0-01mm-100766.html</loc>
-    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
