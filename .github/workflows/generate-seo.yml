@@ -14,6 +14,7 @@ on:
     paths-ignore:
       - 'product/**'
       - 'sitemap.xml'
+      - 'feed/**'
   schedule:
     - cron: '17 3 * * *'   # daily at 03:17 UTC
   workflow_dispatch: {}      # allow manual runs from the Actions tab
@@ -45,7 +46,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add product sitemap.xml sitemap-manifest.json
+          git add product sitemap.xml sitemap-manifest.json feed
           if git diff --cached --quiet; then
             echo "No SEO changes to commit."
           else

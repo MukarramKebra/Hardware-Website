@@ -394,6 +394,56 @@ function renderSitemap(products) {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`;
 }
 
+// ── Google Merchant Center feed ─────────────────────────────────────────────
+// RSS 2.0 + g: namespace, written to /feed/google-merchant.xml. Built from the
+// SAME `built` list as the product pages, so it only ever contains this store's
+// products (the ID filter in loadData() keeps auto-parts out). Read-only: nothing
+// here writes to Supabase.
+function feedImageUrl(img) {
+  if (isHttp(img)) return img;
+  // Relative repo-hosted photo (expert-products/…, Bahar-Products/…) → absolute URL.
+  if (typeof img === 'string' && /^(?:\.\/)?(?:expert-products|Bahar-Products|product-images)\//.test(img)) {
+    return SITE_BASE + img.replace(/^\.\//, '').split('/').map(encodeURIComponent).join('/');
+  }
+  return '';
+}
+function renderMerchantFeed(products) {
+  const items = [];
+  let skipped = 0;
+  for (const p of products) {
+    const image = feedImageUrl(p.image);
+    // Merchant Center requires a price and an image; skip anything we can't state.
+    if (!(p.price > 0) || p.priceHidden || !image) { skipped++; continue; }
+    const brandTxt = (p.brand && p.brand !== 'Generic') ? p.brand : '';
+    const catTxt = (p.category || '').replace(/-/g, ' ');
+    const title = clip(brandTxt && !p.name.toLowerCase().includes(brandTxt.toLowerCase()) ? brandTxt + ' ' + p.name : p.name, 150);
+    const desc = clip(p.desc || [brandTxt, p.name, catTxt ? 'in ' + catTxt : '', '— available from Expert Hardware, Kuwait City.'].filter(Boolean).join(' '), 4900);
+    items.push(
+`    <item>
+      <g:id>EH-${p.id}</g:id>
+      <g:title>${esc(title)}</g:title>
+      <g:description>${esc(desc)}</g:description>
+      <g:link>${esc(SITE_BASE + 'product/' + p.slug + '.html')}</g:link>
+      <g:image_link>${esc(image)}</g:image_link>
+      <g:availability>${p.availability === 'out-of-stock' ? 'out_of_stock' : 'in_stock'}</g:availability>
+      <g:price>${p.price.toFixed(3)} KWD</g:price>
+      <g:condition>new</g:condition>${brandTxt ? `\n      <g:brand>${esc(brandTxt)}</g:brand>` : ''}
+      <g:identifier_exists>no</g:identifier_exists>${catTxt ? `\n      <g:product_type>${esc(catTxt)}</g:product_type>` : ''}
+    </item>`);
+  }
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">
+  <channel>
+    <title>Expert Hardware Kuwait</title>
+    <link>${SITE_BASE}</link>
+    <description>Wholesale &amp; retail hardware, tools and power tools in Kuwait City.</description>
+${items.join('\n')}
+  </channel>
+</rss>
+`;
+  return { xml, count: items.length, skipped };
+}
+
 // ── Main ─────────────────────────────────────────────────────────────────────
 async function main() {
   const data = await loadData();
@@ -500,6 +550,18 @@ async function main() {
     fs.writeFileSync(path.join(OUT_DIR, p.slug + '.html'), renderPage(p));
   }
   fs.writeFileSync(path.join(OUT_BASE, 'sitemap.xml'), renderSitemap(built));
+  const feed = renderMerchantFeed(built);
+  // Google Shopping needs a publicly visible price, so while every price is hidden
+  // the feed is empty — publish no file rather than an empty one.
+  const feedPath = path.join(OUT_BASE, 'feed', 'google-merchant.xml');
+  if (feed.count > 0) {
+    fs.mkdirSync(path.dirname(feedPath), { recursive: true });
+    fs.writeFileSync(feedPath, feed.xml);
+    console.log(`Wrote feed/google-merchant.xml with ${feed.count} items (skipped ${feed.skipped}: no price/image).`);
+  } else {
+    try { fs.rmSync(feedPath, { force: true }); } catch (_) {}
+    console.log(`No feed written: 0 products have a public price (skipped ${feed.skipped}).`);
+  }
   fs.writeFileSync(MANIFEST_PATH, JSON.stringify(nextManifest, null, 2) + '\n');
 
   const bumped = built.filter((p) => p.lastmod === TODAY).length;
