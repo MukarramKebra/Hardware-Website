@@ -314,7 +314,7 @@ function renderRelatedProducts(currentId, category) {
       return '<button type="button" class="rv-card pm-rel-card" onclick="openProduct(' + p.id + ')">' +
         '<span class="pm-rel-img"><img src="' + photo + '" alt="' + _pmEsc(p.name) + '" loading="lazy" onerror="imgError(this)" /></span>' +
         '<span class="rv-name">' + p.name + '</span>' +
-        '<span class="rv-price">' + applySale(p.price, p.id).toFixed(3) + ' KWD</span>' +
+        '<span class="rv-price">' + (hasVisiblePrice(p) ? applySale(p.price, p.id).toFixed(3) + ' KWD' : 'Price on request') + '</span>' +
       '</button>';
     }).join('') +
     '</div>';

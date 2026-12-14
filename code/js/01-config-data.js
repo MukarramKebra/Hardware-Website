@@ -186,6 +186,17 @@ function getVariants(id) {
 // Cart UI, or Price on request / Ask Price on WhatsApp" — both the grid card
 // and the product modal branch on this exact condition, plus reuse it to
 // decide whether a variant option's own price suffix is safe to show.
+// Most img_url values in the database are absolute links on the OLD GitHub
+// Pages host (mukarramkebra.github.io/Hardware-Website/...). That host now only
+// answers with a 301 to http://expertshardware.com/..., which then redirects
+// again to https — two wasted round trips before EVERY product image. Point
+// them straight at the real domain instead (same paths). Client-side only: the
+// database values are left untouched.
+function fastImgUrl(u) {
+    return (typeof u === 'string')
+      ? u.replace(/^https?:\/\/mukarramkebra\.github\.io\/Hardware-Website\//i, 'https://expertshardware.com/')
+      : u;
+}
 function hasVisiblePrice(p) {
     return p.price > 0 && !window._sbPriceHidden[p.id];
 }
@@ -602,7 +613,7 @@ function getAllProducts() {
         // No random stock-photo fallback (picsum) — if a product has no image
         // yet (e.g. photos still loading from Supabase), the card shows the
         // neutral tools icon instead of an unrelated internet photo.
-        img:      p.img_url || p.img || '',
+        img:      fastImgUrl(p.img_url || p.img || ''),
         desc:     p.description || p.desc || '',
         badge:    p.badge || null,
         brand:    _sbBrandMap[String(p.id)] || '',

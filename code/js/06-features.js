@@ -22,7 +22,7 @@ function renderRecentlyViewed() {
     return '<div class="rv-card" onclick="openProduct('+p.id+')">' +
       '<img src="'+photo+'" alt="'+p.name+'" onerror="imgError(this)" />' +
       '<div class="rv-name">'+p.name+'</div>' +
-      '<div class="rv-price">'+applySale(p.price, p.id).toFixed(3)+' KWD</div>' +
+      '<div class="rv-price">'+(hasVisiblePrice(p) ? applySale(p.price, p.id).toFixed(3)+' KWD' : 'Price on request')+'</div>' +
     '</div>';
   }).join('');
 }
@@ -81,10 +81,12 @@ function openWishlist() {
         '<img src="'+photo+'" alt="'+p.name+'" onclick="closeWishlist();openProduct('+p.id+')" onerror="imgError(this)" />' +
         '<div class="wl-info" onclick="closeWishlist();openProduct('+p.id+')">' +
           '<div class="wl-name">'+p.name+'</div>' +
-          '<div class="wl-price">'+applySale(p.price, p.id).toFixed(3)+' KWD</div>' +
+          '<div class="wl-price">'+(hasVisiblePrice(p) ? applySale(p.price, p.id).toFixed(3)+' KWD' : 'Price on request')+'</div>' +
         '</div>' +
         '<div class="wl-actions">' +
-          '<button class="wl-add-btn" onclick="addToCart('+p.id+')"><i class="fa fa-cart-plus"></i> Add to Cart</button>' +
+          (hasVisiblePrice(p)
+            ? '<button class="wl-add-btn" onclick="addToCart('+p.id+')"><i class="fa fa-cart-plus"></i> Add to Cart</button>'
+            : '<button class="wl-add-btn" style="background:#25D366" onclick="askPriceOnWhatsApp('+p.id+')"><i class="fab fa-whatsapp"></i> Ask Price</button>') +
           '<button class="wl-remove-btn" onclick="toggleWishlist('+p.id+', event)" aria-label="Remove from wishlist"><i class="fa fa-trash"></i></button>' +
         '</div>' +
       '</div>';
@@ -106,7 +108,7 @@ function shareProduct(id) {
   var p = getAllProducts().find(function(x){ return x.id === id; });
   if (!p) return;
   var url = 'https://expertshardware.com/';
-  var msg = '🔧 *' + p.name + '*\n💰 ' + p.price.toFixed(3) + ' KWD\n\nCheck it out at Expert Hardware, Kuwait:\n' + url;
+  var msg = '🔧 *' + p.name + '*\n' + (hasVisiblePrice(p) ? '💰 ' + p.price.toFixed(3) + ' KWD\n' : '') + '\nCheck it out at Expert Hardware, Kuwait:\n' + url;
   window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
 }
 
@@ -256,7 +258,7 @@ function removeBulkRow(i) {
 function renderBulkRows() {
   var all = getAllProducts();
   var opts = '<option value="">-- Select Product --</option>' + all.map(function(p){
-    return '<option value="'+p.id+'">'+p.name+' ('+p.price.toFixed(3)+' KWD)</option>';
+    return '<option value="'+p.id+'">'+p.name+(hasVisiblePrice(p) ? ' ('+p.price.toFixed(3)+' KWD)' : '')+'</option>';
   }).join('');
   document.getElementById('bulkRows').innerHTML = _bulkRows.map(function(r, i) {
     return '<div class="bulk-row">'+

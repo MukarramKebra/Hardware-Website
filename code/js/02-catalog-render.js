@@ -38,7 +38,7 @@ function isWishlisted(id) { return getWishlist().includes(id); }
 // The uploaded photo itself, or '' when there isn't a usable one.
 function uploadedPhoto(p) {
   var raw = (typeof _sbPhotos !== 'undefined' && _sbPhotos) ? _sbPhotos[p.id] : null;
-  return (raw && (String(raw).indexOf('http') === 0 || String(raw).indexOf('data:') === 0)) ? raw : '';
+  return (raw && (String(raw).indexOf('http') === 0 || String(raw).indexOf('data:') === 0)) ? fastImgUrl(raw) : '';
 }
 // True while an upload is known to exist for this product but hasn't arrived.
 function uploadPending(p) {

@@ -147,7 +147,13 @@
        rel=preload would start it sooner but is what made it block before. -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
         media="print" onload="this.media='all';this.onload=null" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Non-blocking like Font Awesome above: the splash screen covers the page
+       until it's ready anyway, and display=swap means text just re-flows into
+       Inter when it lands instead of first paint waiting on the Google Fonts
+       round trip. -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"
+        media="print" onload="this.media='all';this.onload=null" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" /></noscript>
   <!-- Cairo is the Arabic face, and the Arabic toggle is currently disabled on
        purpose (see CLAUDE.md — ARABIC_ENABLED in js/04-i18n-order.js and the
        .lang-btn rule in css/06-lang-rtl.css), so nothing on the page can
