@@ -195,6 +195,17 @@ function esc(s) {
     .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 function isHttp(u) { return typeof u === 'string' && (u.startsWith('http://') || u.startsWith('https://')); }
+// Most img_url values in the DB are absolute links on the OLD GitHub Pages host,
+// which now only 301s (twice) to this domain. Point crawlers straight at the real URL.
+function fixImg(u) {
+  return typeof u === 'string'
+    ? u.replace(/^https?:\/\/mukarramkebra\.github\.io\/Hardware-Website\//i, SITE_BASE)
+    : u;
+}
+const WA_NUMBER = '96597474193';
+function catLabel(slug) {
+  return String(slug || 'products').replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+}
 function clip(s, n) { s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1).trimEnd() + '…' : s; }
 
 function skuLabel(id, skuMap) {
@@ -265,7 +276,11 @@ function renderPage(p) {
   const breadcrumb = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
-    itemListElement: [
+    itemListElement: p.category ? [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_BASE },
+      { '@type': 'ListItem', position: 2, name: catLabel(p.category), item: SITE_BASE + 'category/' + p.category + '.html' },
+      { '@type': 'ListItem', position: 3, name: p.name, item: url }
+    ] : [
       { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_BASE },
       { '@type': 'ListItem', position: 2, name: p.name, item: url }
     ]
@@ -343,8 +358,13 @@ function renderPage(p) {
     .p-desc{font-size:15px;line-height:1.7;color:#374151;margin:0 0 22px;white-space:pre-line}
     .p-btn{display:inline-block;background:#c8151b;color:#fff;text-decoration:none;font-weight:700;padding:13px 22px;border-radius:10px;font-size:15px}
     .p-back{display:inline-block;margin-left:14px;color:#6b7280;text-decoration:none;font-size:14px}
+    .p-wa{background:#16a34a}
+    .p-related{margin-top:26px;background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:18px 24px}
+    .p-related h2{font-size:17px;margin:0 0 10px}
+    .p-related ul{margin:0 0 10px;padding-left:18px;columns:2;font-size:14px;line-height:1.9}
+    .p-related a{color:#c8151b;text-decoration:none}
     footer{max-width:960px;margin:0 auto;padding:24px 20px;color:#6b7280;font-size:13px;line-height:1.7}
-    @media(max-width:640px){.p-wrap{padding:16px}h1{font-size:22px}}
+    @media(max-width:640px){.p-wrap{padding:16px}h1{font-size:22px}.p-related ul{columns:1}}
   </style>
 </head>
 <body>
@@ -352,7 +372,7 @@ function renderPage(p) {
     <a href="../"><img src="../logo.webp" alt="Expert Hardware Kuwait" />Expert Hardware</a>
   </header>
   <main>
-    <nav class="crumb"><a href="../">Home</a> &rsaquo; ${esc(catTxt || 'Products')} &rsaquo; ${esc(clip(p.name, 40))}</nav>
+    <nav class="crumb"><a href="../">Home</a> &rsaquo; ${p.category ? `<a href="../category/${esc(p.category)}.html">${esc(catLabel(p.category))}</a>` : 'Products'} &rsaquo; ${esc(clip(p.name, 40))}</nav>
     <div class="p-wrap">
       ${imgHtml}
       <div class="p-info">
@@ -363,10 +383,18 @@ function renderPage(p) {
         ${availHtml}
         ${variantsHtml}
         ${p.desc ? `<div class="p-desc">${esc(p.desc)}</div>` : ''}
+        ${priceShown ? '' : `<p><a class="p-btn p-wa" href="https://wa.me/${WA_NUMBER}?text=${encodeURIComponent('Hi, I want this ' + p.name + ' (' + p.sku + ') price')}" rel="nofollow">Ask price on WhatsApp</a></p>`}
         <a class="p-btn" href="../?q=${encodeURIComponent(p.name)}">View in store &amp; order &rarr;</a>
-        <a class="p-back" href="../">&larr; Back to all products</a>
+        <a class="p-back" href="../catalog.html">&larr; Browse all products</a>
       </div>
     </div>
+    ${(p.related && p.related.length) ? `<section class="p-related">
+      <h2>More ${esc(catLabel(p.category))}</h2>
+      <ul>
+        ${p.related.map((r) => `<li><a href="${esc(r.slug)}.html">${esc(r.name)}</a></li>`).join('\n        ')}
+      </ul>
+      <p><a href="../category/${esc(p.category)}.html">See all ${esc(catLabel(p.category))} &rarr;</a></p>
+    </section>` : ''}
     <footer>
       <strong>Expert Hardware</strong> — wholesale &amp; retail hardware store in Kuwait City.
       Hand tools, power tools, welding machines, fasteners, safety gear and more.
@@ -378,14 +406,117 @@ function renderPage(p) {
 `;
 }
 
+// ── Crawlable hub pages (/catalog.html + /category/<slug>.html) ─────────────
+// The storefront is a JS single-page app, so before these existed the ONLY way
+// Google could find a product page was the sitemap (hence "Discovered - currently
+// not indexed"). These are plain static HTML with real <a href> links:
+// home -> catalog -> category -> product, and every product links back up.
+function renderHubShell({ title, desc, url, h1, intro, body, rootPrefix, crumbs, extraLd }) {
+  const ld = [{
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: c.url }))
+  }].concat(extraLd || []);
+  return `<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${esc(title)}</title>
+  <meta name="description" content="${esc(desc)}" />
+  <link rel="canonical" href="${esc(url)}" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Expert Hardware" />
+  <meta property="og:title" content="${esc(title)}" />
+  <meta property="og:description" content="${esc(desc)}" />
+  <meta property="og:url" content="${esc(url)}" />
+  <link rel="icon" type="image/png" href="${rootPrefix}favicon.png" />
+${ld.map((o) => `  <script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n')}
+  <style>
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#1a1a1a;background:#f6f7f9}
+    .p-header{display:flex;align-items:center;gap:10px;padding:14px 20px;background:#fff;border-bottom:1px solid #e5e7eb}
+    .p-header img{height:34px;width:auto}
+    .p-header a{display:flex;align-items:center;gap:10px;text-decoration:none;color:#c8151b;font-weight:800;font-size:18px}
+    main{max-width:1000px;margin:0 auto;padding:22px 20px 60px}
+    .crumb{font-size:13px;color:#6b7280;margin:4px 0 18px}.crumb a{color:#6b7280;text-decoration:none}
+    h1{font-size:26px;margin:0 0 8px}.intro{color:#4b5563;line-height:1.6;margin:0 0 22px;max-width:760px}
+    .grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px 18px}
+    .grid li{font-size:14px;line-height:1.5;padding:4px 0;border-bottom:1px solid #eceef1}
+    .grid a{color:#1a1a1a;text-decoration:none}.grid a:hover{color:#c8151b}
+    .grid small{color:#9ca3af;margin-left:6px}
+    .cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+    .cats a{display:block;background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:14px 16px;text-decoration:none;color:#1a1a1a;font-weight:700}
+    .cats a span{display:block;font-weight:400;font-size:13px;color:#6b7280;margin-top:2px}
+    .cats a:hover{border-color:#c8151b;color:#c8151b}
+    footer{max-width:1000px;margin:0 auto;padding:24px 20px;color:#6b7280;font-size:13px;line-height:1.7}
+  </style>
+</head>
+<body>
+  <header class="p-header">
+    <a href="${rootPrefix}"><img src="${rootPrefix}logo.webp" alt="Expert Hardware Kuwait" />Expert Hardware</a>
+  </header>
+  <main>
+    <nav class="crumb">${crumbs.map((c, i) => i === crumbs.length - 1 ? esc(c.name) : `<a href="${esc(c.href)}">${esc(c.name)}</a>`).join(' &rsaquo; ')}</nav>
+    <h1>${esc(h1)}</h1>
+    <p class="intro">${intro}</p>
+${body}
+  </main>
+  <footer>
+    <strong>Expert Hardware</strong> — wholesale &amp; retail hardware store in Kuwait City.
+    Order or ask for prices on WhatsApp: <a href="https://wa.me/${WA_NUMBER}" rel="nofollow">+965 9747 4193</a>.
+  </footer>
+</body>
+</html>
+`;
+}
+
+function renderCategoryPage(slug, items) {
+  const label = catLabel(slug);
+  const url = SITE_BASE + 'category/' + slug + '.html';
+  return renderHubShell({
+    title: `${label} in Kuwait | Expert Hardware Kuwait`,
+    desc: clip(`Browse ${items.length} ${label.toLowerCase()} products at Expert Hardware, a wholesale & retail hardware store in Kuwait City. Ask for prices on WhatsApp.`, 155),
+    url, h1: label, rootPrefix: '../',
+    intro: `${items.length} ${esc(label.toLowerCase())} products available from Expert Hardware, Kuwait City. Open any product for details, or ask for the price on WhatsApp.`,
+    crumbs: [
+      { name: 'Home', href: '../', url: SITE_BASE },
+      { name: 'All products', href: '../catalog.html', url: SITE_BASE + 'catalog.html' },
+      { name: label, href: '', url }
+    ],
+    body: `    <ul class="grid">\n${items.map((p) => `      <li><a href="../product/${esc(p.slug)}.html">${esc(p.name)}</a></li>`).join('\n')}\n    </ul>`
+  });
+}
+
+function renderCatalogPage(cats, total) {
+  const url = SITE_BASE + 'catalog.html';
+  return renderHubShell({
+    title: 'All Products — Hardware, Tools & Building Materials | Expert Hardware Kuwait',
+    desc: clip(`Browse all ${total} products from Expert Hardware Kuwait by category: tools, fasteners, welding, safety gear, plumbing, paint and more.`, 155),
+    url, h1: 'All products', rootPrefix: './',
+    intro: `Browse the full Expert Hardware catalog — ${total} products across ${cats.length} categories. Wholesale and retail, Kuwait City.`,
+    crumbs: [
+      { name: 'Home', href: './', url: SITE_BASE },
+      { name: 'All products', href: '', url }
+    ],
+    body: `    <div class="cats">\n${cats.map((c) => `      <a href="category/${esc(c.slug)}.html">${esc(catLabel(c.slug))}<span>${c.count} products</span></a>`).join('\n')}\n    </div>`
+  });
+}
+
 // ── Sitemap ──────────────────────────────────────────────────────────────────
 // Each product's lastmod comes from the manifest-derived value on `p`, not
 // from TODAY — so unchanged products keep their old date and Google can
 // actually trust this field. Homepage stays "today" because it's dynamic.
-function renderSitemap(products) {
+function renderSitemap(products, cats) {
   const urls = [
-    `  <url>\n    <loc>${SITE_BASE}</loc>\n    <lastmod>${TODAY}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>1.0</priority>\n  </url>`
+    `  <url>\n    <loc>${SITE_BASE}</loc>\n    <lastmod>${TODAY}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>1.0</priority>\n  </url>`,
+    `  <url>\n    <loc>${SITE_BASE}catalog.html</loc>\n    <lastmod>${TODAY}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.9</priority>\n  </url>`
   ];
+  for (const c of (cats || [])) {
+    urls.push(
+      `  <url>\n    <loc>${SITE_BASE}category/${c.slug}.html</loc>\n    <lastmod>${TODAY}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.9</priority>\n  </url>`
+    );
+  }
   for (const p of products) {
     urls.push(
       `  <url>\n    <loc>${SITE_BASE}product/${p.slug}.html</loc>\n    <lastmod>${p.lastmod || TODAY}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>`
@@ -476,7 +607,7 @@ async function main() {
     // filtered off the whole storefront, so it gets no page or sitemap entry either.
     if (fullyHiddenCats.has((row.category || '').toLowerCase().replace(/[\s_]+/g, '-'))) { skipped++; continue; }
 
-    const rawImg = photoMap[id] || row.img_url || row.image || row.img || '';
+    const rawImg = fixImg(photoMap[id] || row.img_url || row.image || row.img || '');
     const qty = (stockMap[id] !== undefined) ? stockMap[id] : null;
     const rv = reviewAgg[id];
     let slug = productSlug({ name, id });
@@ -544,12 +675,36 @@ async function main() {
   // Wrapped because some mounts (e.g. the Cowork sandbox) block unlink; there,
   // we just overwrite in place — CI runs on a normal FS where this succeeds.
   markDuplicateTitles(built);
+
+  // Group by category for the hub pages, and give every product a few same-category
+  // neighbours to link to (deterministic: the next 8 by id, wrapping around).
+  const byCat = {};
+  for (const p of built) { if (p.category) (byCat[p.category] = byCat[p.category] || []).push(p); }
+  const cats = Object.keys(byCat).sort().map((slug) => ({ slug, count: byCat[slug].length }));
+  for (const slug of Object.keys(byCat)) {
+    const list = byCat[slug];
+    list.forEach((p, i) => {
+      p.related = [];
+      for (let k = 1; k < list.length && p.related.length < 8; k++) {
+        const r = list[(i + k) % list.length];
+        p.related.push({ name: r.name, slug: r.slug });
+      }
+    });
+  }
+
   try { fs.rmSync(OUT_DIR, { recursive: true, force: true }); } catch (_) {}
   fs.mkdirSync(OUT_DIR, { recursive: true });
   for (const p of built) {
     fs.writeFileSync(path.join(OUT_DIR, p.slug + '.html'), renderPage(p));
   }
-  fs.writeFileSync(path.join(OUT_BASE, 'sitemap.xml'), renderSitemap(built));
+  const CAT_DIR = path.join(OUT_BASE, 'category');
+  try { fs.rmSync(CAT_DIR, { recursive: true, force: true }); } catch (_) {}
+  fs.mkdirSync(CAT_DIR, { recursive: true });
+  for (const c of cats) {
+    fs.writeFileSync(path.join(CAT_DIR, c.slug + '.html'), renderCategoryPage(c.slug, byCat[c.slug]));
+  }
+  fs.writeFileSync(path.join(OUT_BASE, 'catalog.html'), renderCatalogPage(cats, built.length));
+  fs.writeFileSync(path.join(OUT_BASE, 'sitemap.xml'), renderSitemap(built, cats));
   const feed = renderMerchantFeed(built);
   // Google Shopping needs a publicly visible price, so while every price is hidden
   // the feed is empty — publish no file rather than an empty one.
@@ -566,7 +721,8 @@ async function main() {
 
   const bumped = built.filter((p) => p.lastmod === TODAY).length;
   console.log(`Generated ${built.length} product pages into /product (skipped ${skipped}).`);
-  console.log(`Wrote sitemap.xml with ${built.length + 1} URLs (homepage + products).`);
+  console.log(`Wrote catalog.html + ${cats.length} category pages.`);
+  console.log(`Wrote sitemap.xml with ${built.length + cats.length + 2} URLs (homepage + catalog + categories + products).`);
   console.log(`lastmod: ${bumped} bumped to ${TODAY}, ${built.length - bumped} reused from manifest.`);
 }
 

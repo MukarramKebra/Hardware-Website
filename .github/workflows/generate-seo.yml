@@ -13,6 +13,8 @@ on:
     branches: [ main ]
     paths-ignore:
       - 'product/**'
+      - 'category/**'
+      - 'catalog.html'
       - 'sitemap.xml'
       - 'feed/**'
   schedule:
@@ -46,7 +48,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add product sitemap.xml sitemap-manifest.json feed
+          git add product category catalog.html sitemap.xml sitemap-manifest.json feed
           if git diff --cached --quiet; then
             echo "No SEO changes to commit."
           else
