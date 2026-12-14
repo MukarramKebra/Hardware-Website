@@ -115,6 +115,17 @@ function shareProduct(id) {
 // ══════════════════════════════════════════════════════════════════════════════
 // FEATURE: ASK PRICE ON WHATSAPP (for price-on-request items, price = 0)
 // ══════════════════════════════════════════════════════════════════════════════
+// Tapping "Ask Price" no longer fires WhatsApp straight away: the product goes
+// onto a small "price request list" and a panel opens with "Add more products"
+// and "Send all on WhatsApp", so a customer asking about several items sends
+// ONE message with all of them. The list survives a page reload (localStorage)
+// and is cleared once it's been sent.
+var _prList = [];
+try { _prList = JSON.parse(localStorage.getItem('price_req_list') || '[]'); if (!Array.isArray(_prList)) _prList = []; } catch (e) { _prList = []; }
+function _prSave() { try { localStorage.setItem('price_req_list', JSON.stringify(_prList)); } catch (e) {} }
+function _prEsc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function _prLine(it) { return it.name + (it.label ? ' — ' + it.label : '') + (it.sku ? ' (' + it.sku + ')' : ''); }
+
 function askPriceOnWhatsApp(id, variantIdx) {
   var p = getAllProducts().find(function(x){ return x.id === id; });
   if (!p) return;
@@ -123,8 +134,110 @@ function askPriceOnWhatsApp(id, variantIdx) {
   // getProductSku()/_variantSku() already return a "SKU-xxxx" / "SKU: xxxx"
   // formatted string, so it's inserted directly rather than wrapped in
   // another "(SKU: ...)" label, which used to print "SKU: SKU: ..." twice.
-  var msg = 'Hi, I want this ' + p.name + (v ? ' — ' + v.label : '') + ' (' + (v ? _variantSku(v, id) : getProductSku(id)) + ') price';
+  var key = id + '|' + (v ? v.label : '');
+  if (!_prList.some(function(x){ return x.key === key; })) {
+    _prList.push({ key: key, id: id, name: p.name, label: v ? v.label : '', sku: v ? _variantSku(v, id) : getProductSku(id) });
+    _prSave();
+  } else {
+    showToast('Already on your price list');
+  }
+  openPriceReq();
+}
+
+function _prEnsureDom() {
+  if (document.getElementById('prOverlay')) return;
+  var ov = document.createElement('div');
+  ov.id = 'prOverlay';
+  ov.className = 'pr-overlay';
+  ov.setAttribute('role', 'dialog');
+  ov.setAttribute('aria-modal', 'true');
+  ov.setAttribute('aria-label', 'Price request list');
+  ov.addEventListener('click', function(e){ if (e.target === ov) closePriceReq(); });
+  ov.innerHTML = '<div class="pr-box"></div>';
+  document.body.appendChild(ov);
+  var fab = document.createElement('button');
+  fab.id = 'prFab';
+  fab.type = 'button';
+  fab.className = 'pr-fab';
+  fab.onclick = openPriceReq;
+  document.body.appendChild(fab);
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closePriceReq(); });
+}
+
+function _prRender() {
+  _prEnsureDom();
+  var n = _prList.length;
+  var box = document.querySelector('#prOverlay .pr-box');
+  box.innerHTML =
+    '<div class="pr-head"><div class="pr-title"><i class="fab fa-whatsapp"></i> Price request list <span class="pr-count">' + n + '</span></div>' +
+      '<button type="button" class="pr-x" onclick="closePriceReq()" aria-label="Close"><i class="fa fa-times"></i></button></div>' +
+    (n
+      ? '<ul class="pr-items">' + _prList.map(function(it, i) {
+          return '<li><div class="pr-it"><div class="pr-nm">' + _prEsc(it.name) + '</div>' +
+            '<div class="pr-meta">' + _prEsc((it.label ? it.label + ' · ' : '') + (it.sku || '')) + '</div></div>' +
+            '<button type="button" class="pr-rm" onclick="removePriceReq(' + i + ')" aria-label="Remove ' + _prEsc(it.name) + '"><i class="fa fa-trash"></i></button></li>';
+        }).join('') + '</ul>'
+      : '<p class="pr-empty">Your list is empty. Tap “Ask Price” on a product to add it.</p>') +
+    '<div class="pr-actions">' +
+      '<button type="button" class="pr-more" onclick="priceReqAddMore()"><i class="fa fa-plus"></i> Add more products</button>' +
+      '<button type="button" class="pr-send" onclick="sendPriceReq()"' + (n ? '' : ' disabled') + '><i class="fab fa-whatsapp"></i> Send all on WhatsApp' + (n ? ' (' + n + ')' : '') + '</button>' +
+    '</div>' +
+    (n ? '<button type="button" class="pr-clear" onclick="clearPriceReq()">Clear list</button>' : '');
+}
+
+function _prUpdateFab() {
+  _prEnsureDom();
+  var fab = document.getElementById('prFab');
+  var open = document.getElementById('prOverlay').classList.contains('open');
+  var n = _prList.length;
+  fab.innerHTML = '<i class="fab fa-whatsapp"></i> Price list <span>' + n + '</span>';
+  fab.style.display = (n && !open) ? 'flex' : 'none';
+}
+
+function openPriceReq() {
+  _prRender();
+  document.getElementById('prOverlay').classList.add('open');
+  _prUpdateFab();
+}
+function closePriceReq() {
+  var ov = document.getElementById('prOverlay');
+  if (ov) ov.classList.remove('open');
+  _prUpdateFab();
+}
+function removePriceReq(i) {
+  _prList.splice(i, 1);
+  _prSave();
+  _prRender();
+  _prUpdateFab();
+}
+function clearPriceReq() {
+  _prList = [];
+  _prSave();
+  _prRender();
+  _prUpdateFab();
+}
+// Close the panel (and the product popup, if it's what the customer came from)
+// so they can browse; the floating "Price list" button keeps the list reachable.
+function priceReqAddMore() {
+  closePriceReq();
+  var po = document.getElementById('prodOverlay');
+  if (po && po.classList.contains('open') && typeof closeProduct === 'function') closeProduct();
+  showToast('Tap “Ask Price” on more products to add them');
+}
+function sendPriceReq() {
+  if (!_prList.length) return;
+  var msg = _prList.length === 1
+    ? 'Hi, I want this ' + _prLine(_prList[0]) + ' price'
+    : 'Hi, I want the price of these products:\n\n' + _prList.map(function(it, i){ return (i + 1) + '. ' + _prLine(it); }).join('\n') + '\n\n_From Expert Hardware Website_';
   window.open('https://wa.me/96597474193?text=' + encodeURIComponent(msg), '_blank');
+  _prList = [];
+  _prSave();
+  closePriceReq();
+  showToast('Price request sent — we will reply on WhatsApp');
+}
+// Show the floating "Price list" button again after a reload if items are saved.
+if (_prList.length) {
+  if (document.body) _prUpdateFab(); else document.addEventListener('DOMContentLoaded', _prUpdateFab);
 }
 
 // ══════════════════════════════════════════════════════════════════════════════
