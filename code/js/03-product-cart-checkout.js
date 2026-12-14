@@ -720,7 +720,7 @@ function handleCheckoutSubmit() {
   saveOrderToSupabase({ id: orderId, short_code: orderCode, name, phone, email, address: isPickup ? 'PICK UP' : address, notes, items: cart.map(c=>({id:c.id,name:c.name,sku:c.sku||getProductSku(c.id),qty:c.qty,price:c.price})), total });
 
   // Open WhatsApp
-  window.open('https://wa.me/96597656372?text=' + encodeURIComponent(msg), '_blank');
+  window.open('https://wa.me/96597474193?text=' + encodeURIComponent(msg), '_blank');
 
   // Show success, clear cart
   const orderItemsHtml = cart.map(c => `
@@ -802,6 +802,17 @@ document.getElementById('searchInput').addEventListener('input', function(e) {
 });
 document.getElementById('contactForm').addEventListener('submit', e => {
   e.preventDefault();
+  // Enquiries go to the store's WhatsApp (+965 9747 4193).
+  var _g = function(id) { return ((document.getElementById(id) || {}).value || '').trim(); };
+  var _ta = e.target.querySelector('textarea');
+  var _msg = '✉️ *Website Enquiry*\n' +
+    '👤 Name: ' + _g('contactName') + '\n' +
+    (_g('contactPhone') ? '📞 Phone: ' + _g('contactPhone') + '\n' : '') +
+    '📧 Email: ' + _g('contactEmail') + '\n' +
+    '📌 Topic: ' + _g('contactNeed') + '\n' +
+    (_ta && _ta.value.trim() ? '\n' + _ta.value.trim() + '\n' : '') +
+    '\n_From Expert Hardware Website_';
+  window.open('https://wa.me/96597474193?text=' + encodeURIComponent(_msg), '_blank');
   document.getElementById('formSuccess').classList.add('show');
   e.target.reset();
   setTimeout(() => document.getElementById('formSuccess').classList.remove('show'), 4000);

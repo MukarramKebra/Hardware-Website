@@ -122,7 +122,7 @@ function askPriceOnWhatsApp(id, variantIdx) {
   // formatted string, so it's inserted directly rather than wrapped in
   // another "(SKU: ...)" label, which used to print "SKU: SKU: ..." twice.
   var msg = 'Hi, I want this ' + p.name + (v ? ' — ' + v.label : '') + ' (' + (v ? _variantSku(v, id) : getProductSku(id)) + ') price';
-  window.open('https://wa.me/96597656372?text=' + encodeURIComponent(msg), '_blank');
+  window.open('https://wa.me/96597474193?text=' + encodeURIComponent(msg), '_blank');
 }
 
 // ══════════════════════════════════════════════════════════════════════════════
@@ -281,7 +281,7 @@ function sendBulkQuote() {
   if (name) msg += '👤 Name: ' + name + '\n';
   if (phone) msg += '📞 Phone: ' + phone + '\n';
   msg += '\n*Items Requested:*\n' + lines.join('\n') + '\n\n_From Expert Hardware Website_';
-  window.open('https://wa.me/96597656372?text=' + encodeURIComponent(msg), '_blank');
+  window.open('https://wa.me/96597474193?text=' + encodeURIComponent(msg), '_blank');
   closeBulkQuote();
 }
 
@@ -440,7 +440,7 @@ async function trackOrder() {
 // FEATURE: WHATSAPP CHAT FAB
 // ══════════════════════════════════════════════════════════════════════════════
 function openWAChat() {
-  window.open('https://wa.me/96597656372?text=' + encodeURIComponent('Hi! I\'d like to ask about your products at Expert Hardware 🔧'), '_blank');
+  window.open('https://wa.me/96597474193?text=' + encodeURIComponent('Hi! I\'d like to ask about your products at Expert Hardware 🔧'), '_blank');
 }
 
 // Call on page load to restore recently viewed and wishlist state
