@@ -48,7 +48,11 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add product category catalog.html sitemap.xml sitemap-manifest.json feed
+          git add -A product category catalog.html sitemap.xml sitemap-manifest.json
+          # feed/ only exists once a product has a public price (the generator
+          # writes no file otherwise); a pathspec for a missing folder makes
+          # `git add` exit 128 and fail the whole run, so only add it if present.
+          if [ -e feed ]; then git add -A feed; fi
           if git diff --cached --quiet; then
             echo "No SEO changes to commit."
           else
