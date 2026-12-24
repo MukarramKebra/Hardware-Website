@@ -741,7 +741,7 @@ async function main() {
   const bumped = built.filter((p) => p.lastmod === TODAY).length;
   console.log(`Generated ${built.length} product pages into /product (skipped ${skipped}).`);
   console.log(`Wrote catalog.html + ${cats.length} category pages.`);
-  console.log(`Wrote sitemap.xml with ${built.length + cats.length + 2} URLs (homepage + catalog + categories + products).`);
+  console.log(`Wrote sitemap.xml with ${built.length + cats.length + 1} URLs (homepage + categories + products).`);
   console.log(`lastmod: ${bumped} bumped to ${TODAY}, ${built.length - bumped} reused from manifest.`);
 }
 
