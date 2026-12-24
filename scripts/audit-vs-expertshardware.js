@@ -1,7 +1,7 @@
 // Read-only comparison: expertshardware.com's live catalog vs our
 // expert_products table. Reports what's on their site but not ours, and
 // what's ours but not on their site — no writes anywhere. Explicitly
-// excludes Big Red and Generators/marhaba from the "ours but not theirs"
+// excludes Big Red and Generators from the "ours but not theirs"
 // list (per owner instruction: those aren't from that site, don't touch).
 //
 // Run with: node scripts/audit-vs-expertshardware.js
@@ -9,7 +9,7 @@
 const SB_URL = 'https://qhebhvllkovfbkqrcnmm.supabase.co';
 const SB_KEY = Buffer.from('c2JfcHVibGlzaGFibGVfakN3cnAteTE2VFdWblg4QWszcjFtd19laEtBU2lwZA==', 'base64').toString('utf8');
 const HEADERS = { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}` };
-const PROTECTED_CATS = new Set(['big-red', 'marhaba']);
+const PROTECTED_CATS = new Set(['big-red', 'generators']);
 
 function norm(name) {
   return String(name || '')
@@ -67,7 +67,7 @@ async function fetchOurCatalog() {
   // Theirs, but not in ours.
   const theirsNotOurs = theirs.filter(p => !ourNames.has(norm(p.name)));
 
-  console.log(`\n=== On our site but NOT found on expertshardware.com: ${oursNotTheirs.length} (excluding big-red/marhaba) ===`);
+  console.log(`\n=== On our site but NOT found on expertshardware.com: ${oursNotTheirs.length} (excluding big-red/generators) ===`);
   const byCat = {};
   oursNotTheirs.forEach(p => { byCat[p.category] = (byCat[p.category] || 0) + 1; });
   console.log('By category:', JSON.stringify(byCat, null, 2));
