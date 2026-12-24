@@ -395,7 +395,7 @@ function renderPage(p) {
         ${p.desc ? `<div class="p-desc">${esc(p.desc)}</div>` : ''}
         ${priceShown ? '' : `<p><a class="p-btn p-wa" href="https://wa.me/${WA_NUMBER}?text=${encodeURIComponent('Hi, I want this ' + p.name + ' (' + p.sku + ') price')}" rel="nofollow">Ask price on WhatsApp</a></p>`}
         <a class="p-btn" href="../?q=${encodeURIComponent(p.name)}">View in store &amp; order &rarr;</a>
-        <a class="p-back" href="../catalog.html">&larr; Browse all products</a>
+        <a class="p-back" href="../">&larr; Browse all products</a>
       </div>
     </div>
     ${(p.related && p.related.length) ? `<section class="p-related">
@@ -416,7 +416,7 @@ function renderPage(p) {
 `;
 }
 
-// ── Crawlable hub pages (/catalog.html + /category/<slug>.html) ─────────────
+// ── Crawlable hub pages (/category/<slug>.html) ─────────────
 // The storefront is a JS single-page app, so before these existed the ONLY way
 // Google could find a product page was the sitemap (hence "Discovered - currently
 // not indexed"). These are plain static HTML with real <a href> links:
@@ -491,26 +491,28 @@ function renderCategoryPage(slug, items) {
     intro: `${items.length} ${esc(label.toLowerCase())} products available from Expert Hardware, Kuwait City. Open any product for details, or ask for the price on WhatsApp.`,
     crumbs: [
       { name: 'Home', href: '../', url: SITE_BASE },
-      { name: 'All products', href: '../catalog.html', url: SITE_BASE + 'catalog.html' },
       { name: label, href: '', url }
     ],
     body: `    <ul class="grid">\n${items.map((p) => `      <li><a href="../product/${esc(p.slug)}.html">${esc(p.name)}</a></li>`).join('\n')}\n    </ul>`
   });
 }
 
-function renderCatalogPage(cats, total) {
-  const url = SITE_BASE + 'catalog.html';
-  return renderHubShell({
-    title: 'All Products — Hardware, Tools & Building Materials | Expert Hardware Kuwait',
-    desc: clip(`Browse all ${total} products from Expert Hardware Kuwait by category: tools, fasteners, welding, safety gear, plumbing, paint and more.`, 155),
-    url, h1: 'All products', rootPrefix: './',
-    intro: `Browse the full Expert Hardware catalog — ${total} products across ${cats.length} categories. Wholesale and retail, Kuwait City.`,
-    crumbs: [
-      { name: 'Home', href: './', url: SITE_BASE },
-      { name: 'All products', href: '', url }
-    ],
-    body: `    <div class="cats">\n${cats.map((c) => `      <a href="category/${esc(catUrl(c.slug))}.html">${esc(catLabel(c.slug))}<span>${c.count} products</span></a>`).join('\n')}\n    </div>`
-  });
+// /catalog.html used to be a category index that outranked the homepage on
+// Google. An instant refresh is read as a permanent redirect, so visitors and
+// ranking both go to the homepage. Keep the file: old results still point at it.
+function renderCatalogRedirect() {
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Expert Hardware Kuwait</title>
+<link rel="canonical" href="${SITE_BASE}" />
+<meta http-equiv="refresh" content="0; url=./" />
+<script>location.replace('./');</script>
+</head>
+<body><a href="./">Expert Hardware Kuwait</a></body>
+</html>
+`;
 }
 
 // ── Sitemap ──────────────────────────────────────────────────────────────────
@@ -519,8 +521,7 @@ function renderCatalogPage(cats, total) {
 // actually trust this field. Homepage stays "today" because it's dynamic.
 function renderSitemap(products, cats) {
   const urls = [
-    `  <url>\n    <loc>${SITE_BASE}</loc>\n    <lastmod>${TODAY}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>1.0</priority>\n  </url>`,
-    `  <url>\n    <loc>${SITE_BASE}catalog.html</loc>\n    <lastmod>${TODAY}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.9</priority>\n  </url>`
+    `  <url>\n    <loc>${SITE_BASE}</loc>\n    <lastmod>${TODAY}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>1.0</priority>\n  </url>`
   ];
   for (const c of (cats || [])) {
     urls.push(
@@ -721,7 +722,7 @@ async function main() {
         `<!DOCTYPE html><meta charset="utf-8"><title>Moved</title><link rel="canonical" href="${to}"><meta http-equiv="refresh" content="0; url=${to}">\n`);
     }
   }
-  fs.writeFileSync(path.join(OUT_BASE, 'catalog.html'), renderCatalogPage(cats, built.length));
+  fs.writeFileSync(path.join(OUT_BASE, 'catalog.html'), renderCatalogRedirect());
   fs.writeFileSync(path.join(OUT_BASE, 'sitemap.xml'), renderSitemap(built, cats));
   const feed = renderMerchantFeed(built);
   // Google Shopping needs a publicly visible price, so while every price is hidden
