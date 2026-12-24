@@ -200,7 +200,7 @@ function applyCustomVisibleCats(list, fetchImages) {
 try { applyCustomVisibleCats(JSON.parse(localStorage.getItem('custom_visible_cats_cache') || 'null')); } catch (e) {}
 
 // Display name for a category slug — the admin's custom rename (e.g.
-// "marhaba" -> "Generators") if one's been set, else the slug title-cased.
+// "gardening" -> "Garden Tools") if one's been set, else the slug title-cased.
 // Anywhere a category name is shown outside the pill/tile nav itself (which
 // applyCatLabelOverrides patches directly) needs to go through this instead
 // of stringifying the raw slug, or a rename never reaches it.
@@ -562,11 +562,24 @@ function initSideBanners() {
 initSideBanners();
 
 // ── CATEGORY LINKS ────────────────────────────────────────────────────────
-// Each category has its own address (/<category>; "All Products" is /), and
+// Each category has its own address (/<category>; "All Products" is /), spelled
+// from the name on its tile ("Garden Tools" → /garden-tools), not its internal
+// slug, so an admin rename changes the link too. Each category also
 // picking one adds a history entry, so Back from a product returns to that
 // category and Back again returns to where the visitor was before it.
+function catUrlSlug(cat) {
+  const el = document.querySelector('.cat-card[data-cat="' + cat + '"] h3') ||
+             document.querySelector('.pill[data-filter="' + cat + '"]');
+  return (el && seoSlugify(el.textContent)) || cat;
+}
 function _catPath(cat) {
-  return cat && cat !== 'all' ? '/' + encodeURIComponent(cat) : '/';
+  return cat && cat !== 'all' ? '/' + encodeURIComponent(catUrlSlug(cat)) : '/';
+}
+// The category a /<category> address names. Also accepts the internal slug, so
+// links shared before this naming still open.
+function catFromUrlSlug(seg) {
+  const slugs = Array.from(document.querySelectorAll('.pill')).map(x => x.dataset.filter).filter(c => c !== 'all');
+  return slugs.find(c => catUrlSlug(c) === seg) || slugs.find(c => c === seg) || null;
 }
 // Call BEFORE activeFilter changes: the entry being left remembers its own
 // category and scroll position so Back can restore both.
@@ -817,7 +830,7 @@ function matchesSearch(query, p) {
   const words    = normQ.split(' ').filter(w => w.length > 0);
   const haystack = normalizeQ(p.name) + ' ' +
                    normalizeQ(p.desc || '') + ' ' +
-                   normalizeQ(catLabel(p.category || '')) + ' ' + // display name, not the raw slug: "marhaba" was renamed "Generators"
+                   normalizeQ(catLabel(p.category || '')) + ' ' + // display name, not the raw slug: a category can be renamed
                    normalizeQ(p.subcategory || '') + ' ' +
                    normalizeQ(p.brand || '') + ' ' +
                    normalizeQ(_sbProductKeywords[p.id] || '') + ' ' +

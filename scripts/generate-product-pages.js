@@ -126,7 +126,7 @@ async function loadData() {
     sbGetAll(SB_URL, SB_KEY, 'expert_hidden?select=product_id', 'product_id'),
     sbGetAll(SB_URL, SB_KEY, 'expert_stock?select=product_id,qty', 'product_id'),
     sbGetSoft(SB_URL, SB_KEY, 'expert_reviews?select=product_id,rating', []),
-    sbGetSoft(SB_URL, SB_KEY, 'expert_settings?key=in.(sku_map,brand_map,product_keywords,hidden_prices,product_variants,cat_hidden)&select=key,value', [])
+    sbGetSoft(SB_URL, SB_KEY, 'expert_settings?key=in.(sku_map,brand_map,product_keywords,hidden_prices,product_variants,cat_hidden,cat_labels)&select=key,value', [])
   ]);
   const settingVal = (k) => {
     const row = settings.find((s) => s.key === k);
@@ -140,7 +140,8 @@ async function loadData() {
     keywords: settingVal('product_keywords'),
     hiddenPrices: settingVal('hidden_prices'),
     variantMap: settingVal('product_variants'),
-    catHidden: settingVal('cat_hidden')
+    catHidden: settingVal('cat_hidden'),
+    catLabels: settingVal('cat_labels')
   };
 }
 
@@ -203,9 +204,18 @@ function fixImg(u) {
     : u;
 }
 const WA_NUMBER = '96597474193';
-function catLabel(slug) {
-  return String(slug || 'products').replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+// Names come from the storefront's category tiles (index.html), overridden by
+// the admin's renames (cat_labels), so pages and links match what visitors see.
+const CAT_LABELS = {};
+function loadCatLabels(renames) {
+  const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  for (const m of html.matchAll(/data-cat="([^"]+)"[^>]*>\s*<h3>([^<]+)<\/h3>/g)) CAT_LABELS[m[1]] = m[2].trim();
+  Object.assign(CAT_LABELS, renames);
 }
+function catLabel(slug) {
+  return CAT_LABELS[slug] || String(slug || 'products').replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+}
+function catUrl(slug) { return slugify(catLabel(slug)) || slug; }
 function clip(s, n) { s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1).trimEnd() + '…' : s; }
 
 function skuLabel(id, skuMap) {
@@ -231,7 +241,7 @@ function markDuplicateTitles(products) {
 function renderPage(p) {
   const url = SITE_BASE + 'product/' + p.slug + '.html';
   const brandTxt = (p.brand && p.brand !== 'Generic') ? p.brand : '';
-  const catTxt = (p.category || '').replace(/-/g, ' ');
+  const catTxt = p.category ? catLabel(p.category) : '';
   const titleName = brandTxt ? p.name + ' — ' + brandTxt : p.name;
   // Products whose name/brand collapse to an identical title (size/pack variants
   // listed as separate products) get their SKU appended — see markDuplicateTitles().
@@ -255,7 +265,7 @@ function renderPage(p) {
     description: p.desc || undefined,
     sku: p.sku,
     brand: brandTxt ? { '@type': 'Brand', name: brandTxt } : undefined,
-    category: p.category || undefined,
+    category: p.category ? catLabel(p.category) : undefined,
     keywords: p.keywords || undefined,
     image: isHttp(p.image) ? p.image : undefined,
     aggregateRating: (p.reviewCount > 0) ? {
@@ -278,7 +288,7 @@ function renderPage(p) {
     '@type': 'BreadcrumbList',
     itemListElement: p.category ? [
       { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_BASE },
-      { '@type': 'ListItem', position: 2, name: catLabel(p.category), item: SITE_BASE + 'category/' + p.category + '.html' },
+      { '@type': 'ListItem', position: 2, name: catLabel(p.category), item: SITE_BASE + 'category/' + catUrl(p.category) + '.html' },
       { '@type': 'ListItem', position: 3, name: p.name, item: url }
     ] : [
       { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_BASE },
@@ -372,7 +382,7 @@ function renderPage(p) {
     <a href="../"><img src="../logo.webp" alt="Expert Hardware Kuwait" />Expert Hardware</a>
   </header>
   <main>
-    <nav class="crumb"><a href="../">Home</a> &rsaquo; ${p.category ? `<a href="../category/${esc(p.category)}.html">${esc(catLabel(p.category))}</a>` : 'Products'} &rsaquo; ${esc(clip(p.name, 40))}</nav>
+    <nav class="crumb"><a href="../">Home</a> &rsaquo; ${p.category ? `<a href="../category/${esc(catUrl(p.category))}.html">${esc(catLabel(p.category))}</a>` : 'Products'} &rsaquo; ${esc(clip(p.name, 40))}</nav>
     <div class="p-wrap">
       ${imgHtml}
       <div class="p-info">
@@ -393,7 +403,7 @@ function renderPage(p) {
       <ul>
         ${p.related.map((r) => `<li><a href="${esc(r.slug)}.html">${esc(r.name)}</a></li>`).join('\n        ')}
       </ul>
-      <p><a href="../category/${esc(p.category)}.html">See all ${esc(catLabel(p.category))} &rarr;</a></p>
+      <p><a href="../category/${esc(catUrl(p.category))}.html">See all ${esc(catLabel(p.category))} &rarr;</a></p>
     </section>` : ''}
     <footer>
       <strong>Expert Hardware</strong> — wholesale &amp; retail hardware store in Kuwait City.
@@ -473,7 +483,7 @@ ${body}
 
 function renderCategoryPage(slug, items) {
   const label = catLabel(slug);
-  const url = SITE_BASE + 'category/' + slug + '.html';
+  const url = SITE_BASE + 'category/' + catUrl(slug) + '.html';
   return renderHubShell({
     title: `${label} in Kuwait | Expert Hardware Kuwait`,
     desc: clip(`Browse ${items.length} ${label.toLowerCase()} products at Expert Hardware, a wholesale & retail hardware store in Kuwait City. Ask for prices on WhatsApp.`, 155),
@@ -499,7 +509,7 @@ function renderCatalogPage(cats, total) {
       { name: 'Home', href: './', url: SITE_BASE },
       { name: 'All products', href: '', url }
     ],
-    body: `    <div class="cats">\n${cats.map((c) => `      <a href="category/${esc(c.slug)}.html">${esc(catLabel(c.slug))}<span>${c.count} products</span></a>`).join('\n')}\n    </div>`
+    body: `    <div class="cats">\n${cats.map((c) => `      <a href="category/${esc(catUrl(c.slug))}.html">${esc(catLabel(c.slug))}<span>${c.count} products</span></a>`).join('\n')}\n    </div>`
   });
 }
 
@@ -514,7 +524,7 @@ function renderSitemap(products, cats) {
   ];
   for (const c of (cats || [])) {
     urls.push(
-      `  <url>\n    <loc>${SITE_BASE}category/${c.slug}.html</loc>\n    <lastmod>${TODAY}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.9</priority>\n  </url>`
+      `  <url>\n    <loc>${SITE_BASE}category/${catUrl(c.slug)}.html</loc>\n    <lastmod>${TODAY}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.9</priority>\n  </url>`
     );
   }
   for (const p of products) {
@@ -546,7 +556,7 @@ function renderMerchantFeed(products) {
     // Merchant Center requires a price and an image; skip anything we can't state.
     if (!(p.price > 0) || p.priceHidden || !image) { skipped++; continue; }
     const brandTxt = (p.brand && p.brand !== 'Generic') ? p.brand : '';
-    const catTxt = (p.category || '').replace(/-/g, ' ');
+    const catTxt = p.category ? catLabel(p.category) : '';
     const title = clip(brandTxt && !p.name.toLowerCase().includes(brandTxt.toLowerCase()) ? brandTxt + ' ' + p.name : p.name, 150);
     const desc = clip(p.desc || [brandTxt, p.name, catTxt ? 'in ' + catTxt : '', '— available from Expert Hardware, Kuwait City.'].filter(Boolean).join(' '), 4900);
     items.push(
@@ -675,6 +685,7 @@ async function main() {
   // Wrapped because some mounts (e.g. the Cowork sandbox) block unlink; there,
   // we just overwrite in place — CI runs on a normal FS where this succeeds.
   markDuplicateTitles(built);
+  loadCatLabels(data.catLabels);
 
   // Group by category for the hub pages, and give every product a few same-category
   // neighbours to link to (deterministic: the next 8 by id, wrapping around).
@@ -701,7 +712,14 @@ async function main() {
   try { fs.rmSync(CAT_DIR, { recursive: true, force: true }); } catch (_) {}
   fs.mkdirSync(CAT_DIR, { recursive: true });
   for (const c of cats) {
-    fs.writeFileSync(path.join(CAT_DIR, c.slug + '.html'), renderCategoryPage(c.slug, byCat[c.slug]));
+    const name = catUrl(c.slug);
+    fs.writeFileSync(path.join(CAT_DIR, name + '.html'), renderCategoryPage(c.slug, byCat[c.slug]));
+    // The old address (internal slug) may be indexed or shared: forward it.
+    if (name !== c.slug) {
+      const to = SITE_BASE + 'category/' + name + '.html';
+      fs.writeFileSync(path.join(CAT_DIR, c.slug + '.html'),
+        `<!DOCTYPE html><meta charset="utf-8"><title>Moved</title><link rel="canonical" href="${to}"><meta http-equiv="refresh" content="0; url=${to}">\n`);
+    }
   }
   fs.writeFileSync(path.join(OUT_BASE, 'catalog.html'), renderCatalogPage(cats, built.length));
   fs.writeFileSync(path.join(OUT_BASE, 'sitemap.xml'), renderSitemap(built, cats));

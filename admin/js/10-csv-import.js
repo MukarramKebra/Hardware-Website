@@ -334,7 +334,7 @@ function getCustomCats() {
 var _allCatsCache = null;
 function getAllCats() {
   if (!_allCatsCache) {
-    // Categories-tab renames (cat_labels, e.g. marhaba -> "Generators") apply
+    // Categories-tab renames (cat_labels, e.g. gardening -> "Garden Tools") apply
     // here too, so every dropdown/filter shows the same name as the storefront.
     var labels = getCatLabels();
     _allCatsCache = [...DEFAULT_CATS, ...getCustomCats(), ...getCustomHiddenCats()]

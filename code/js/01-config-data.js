@@ -371,7 +371,7 @@ async function loadSBData() {
   // in index.html) instead of showing the static HTML's built-in order and
   // names for a moment and then visibly jumping to the saved ones once this
   // async fetch finally resolves — this is what made a renamed category
-  // (e.g. "Marhaba" renamed to "Generators") flash its old name on every
+  // (e.g. a renamed category) flash its old name on every
   // load before snapping to the real one.
   try { localStorage.setItem('cat_order_cache', JSON.stringify(catOrder)); } catch(e) {}
   try { localStorage.setItem('cat_labels_cache', JSON.stringify(_settingJSON('cat_labels', {}))); } catch(e) {}
@@ -764,7 +764,7 @@ var _AR_CATS = {
     'plumbing-fitting': 'تمديدات السباكة',
     'sanitary':         'أدوات صحية',
     'filter':           'فلاتر',
-    'marhaba':          'مرحبا',
+    'generators':       'مولدات',
     'big-red':          'بيج ريد'
 };
 

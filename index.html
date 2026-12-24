@@ -435,8 +435,8 @@
           <h3>Filters</h3>
           <p>Water & Air Filters</p>
         </div>
-        <div class="cat-card" data-cat="marhaba"          onclick="filterProducts('marhaba')"          style="background-image:url('expert-products/cat-images/marhaba.webp')">
-          <h3>Marhaba</h3>
+        <div class="cat-card" data-cat="generators"       onclick="filterProducts('generators')"       style="background-image:url('expert-products/cat-images/generators.webp')">
+          <h3>Generators</h3>
           <p>Generators &amp; Voltage Regulators</p>
         </div>
         <div class="cat-card" data-cat="big-red"          onclick="filterProducts('big-red')"          style="background-image:url('expert-products/cat-images/big-red-jack.webp')">
@@ -499,7 +499,7 @@
           <button class="pill" data-filter="plumbing-fitting">Fittings</button>
           <button class="pill" data-filter="sanitary">Sanitary</button>
           <button class="pill" data-filter="filter">Filters</button>
-          <button class="pill" data-filter="marhaba">Marhaba</button>
+          <button class="pill" data-filter="generators">Generators</button>
           <button class="pill" data-filter="big-red">Big Red</button>
         </div>
         <!-- Reorders the category tile grid + pill row to match the admin's
@@ -530,7 +530,7 @@
             reorder(document.querySelector('.filter-pills'), 'data-filter');
           } catch (e) {}
           // Same idea as the reorder above, but for renamed categories (e.g.
-          // "Marhaba" -> "Generators" from the admin's category editor) —
+          // renamed in the admin's category editor) —
           // without this, the hardcoded HTML name flashed on screen for a
           // moment before applyCatLabelOverrides() (js/02-catalog-render.js)
           // fixed it once the async Supabase fetch resolved.

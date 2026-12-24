@@ -307,7 +307,7 @@ function card(icon, cls, label, val, sub) {
 
 // â”€â”€ TABLE â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 // Category name/label is part of the search haystack too — searching a
-// category like "marhaba" previously found nothing because only
+// renamed category previously found nothing because only
 // name/brand/SKU were checked, not the product's category assignment(s).
 function _adminProductMatchesQuery(p, q) {
   if (!q) return true;

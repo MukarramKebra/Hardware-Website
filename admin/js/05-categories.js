@@ -21,7 +21,7 @@ var CAT_DEFS = [
   { slug:'plumbing-fitting', label:'Fittings',        icon:'fa-wrench',       default:'expert-products/cat-images/plumbing-fitting.png' },
   { slug:'sanitary',         label:'Sanitary Ware',   icon:'fa-shower',       default:'expert-products/cat-images/sanitary.png' },
   { slug:'filter',           label:'Filters',         icon:'fa-filter',       default:'expert-products/cat-images/filter.png' },
-  { slug:'marhaba',          label:'Marhaba',         icon:'fa-plug',         default:'expert-products/cat-images/marhaba.jpg' },
+  { slug:'generators',       label:'Generators',      icon:'fa-plug',         default:'expert-products/cat-images/generators.jpg' },
   { slug:'big-red',          label:'Big Red',         icon:'fa-car',          default:'expert-products/cat-images/big-red-jack.jpg' },
   { slug:'all',              label:'All Products',    icon:'fa-th-large',     default:'Bahar-Products/SKU-0015.jpg' }
 ];
@@ -127,7 +127,7 @@ function _pushCustomHiddenCats(list) {
 // Avoids colliding with ANY existing category slug (built-in, custom,
 // hidden, or the Can't Find Products catch-all) — plain slugify() isn't
 // enough since two different names can slugify to the same thing, or land
-// on a built-in slug (e.g. "MARHABA" -> "marhaba", already the Generators
+// on a built-in slug (e.g. "GENERATORS" -> "generators", already a built-in
 // category's slug).
 function _uniqueHiddenCatSlug(base) {
   var taken = {};

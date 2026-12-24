@@ -296,7 +296,7 @@ function _pmPath(p, withCat) {
     withCat = typeof activeFilter !== 'undefined' && activeFilter && activeFilter !== 'all' &&
               !(search && search.value.trim());
   }
-  return '/' + (withCat && p.category ? encodeURIComponent(p.category) + '/' : '') + productSlug(p);
+  return '/' + (withCat && p.category ? encodeURIComponent(catUrlSlug(p.category)) + '/' : '') + productSlug(p);
 }
 
 // Opens whatever the page's own address names — a shared/reloaded category
@@ -312,17 +312,18 @@ function _pmOpenFromLocation() {
   const segs = location.pathname.replace(/^\/+|\/+$/g, '').split('/').filter(Boolean);
   // /<category>
   if (segs.length === 1 && !location.hash.startsWith('#product-') && !/\.[a-z]+$/i.test(segs[0])) {
-    const slug = decodeURIComponent(segs[0]);
+    const seg = decodeURIComponent(segs[0]);
+    const slug = catFromUrlSlug(seg);
     const pill = Array.from(document.querySelectorAll('.pill')).find(x => x.dataset.filter === slug);
-    if (slug !== 'all' && pill && pill.style.display !== 'none') {
+    if (pill && pill.style.display !== 'none') {
       activeFilter = slug;
       syncCatNav(slug);
       renderProducts();
-      history.replaceState({ cat: slug }, '');
+      history.replaceState({ cat: slug }, '', _catPath(slug));
       scrollToProducts();
       return;
     }
-    if (!/-\d+$/.test(slug)) { history.replaceState(null, '', '/'); return; } // unknown address → homepage
+    if (!/-\d+$/.test(seg)) { history.replaceState(null, '', '/'); return; } // unknown address → homepage
   }
   let id = null, cat = '';
   const legacy = /^#product-(\d+)$/.exec(location.hash);
@@ -336,7 +337,7 @@ function _pmOpenFromLocation() {
   const p = getAllProducts().find(x => x.id === id);
   if (!p) { history.replaceState(null, '', '/'); return; } // unknown / hidden product → plain homepage
   if (cat) { // opened from a category link: closing lands on that category's list
-    activeFilter = p.category || cat;
+    activeFilter = p.category || catFromUrlSlug(cat) || 'all';
     if (typeof syncCatNav === 'function') syncCatNav(activeFilter);
     renderProducts();
   }
