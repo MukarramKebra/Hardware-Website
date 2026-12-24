@@ -581,14 +581,32 @@ function catFromUrlSlug(seg) {
   const slugs = Array.from(document.querySelectorAll('.pill')).map(x => x.dataset.filter).filter(c => c !== 'all');
   return slugs.find(c => catUrlSlug(c) === seg) || slugs.find(c => c === seg) || null;
 }
-// Call BEFORE activeFilter changes: the entry being left remembers its own
-// category and scroll position so Back can restore both.
-function _pushCatLink(cat) {
+// Subcategories sit one level down: /<category>/<subcategory>, spelled from the
+// English name on the tile.
+function subUrlSlug(sub) {
+  return seoSlugify(_SUBCAT_LABELS[sub] || sub) || sub;
+}
+function _listPath(cat, sub) {
+  return _catPath(cat) + (sub && sub !== 'all' ? '/' + encodeURIComponent(subUrlSlug(sub)) : '');
+}
+function subFromUrlSlug(cat, seg) {
+  const p = getAllProducts().find(x => x.subcategory && subUrlSlug(x.subcategory) === seg &&
+    (x.category === cat || getMultiCats(x.id).includes(cat)));
+  return p ? p.subcategory : null;
+}
+// Call BEFORE activeFilter/activeSubFilter change: the entry being left
+// remembers its own list and scroll position so Back can restore them.
+function _pushListLink(cat, sub) {
   const overlay = document.getElementById('prodOverlay');
   if (overlay && overlay.classList.contains('open')) closeProduct(true);
-  if (cat === activeFilter && location.pathname === _catPath(cat)) return;
-  history.replaceState(Object.assign({}, history.state, { cat: activeFilter, y: window.scrollY }), '');
-  history.pushState({ cat: cat }, '', _catPath(cat));
+  if (cat === activeFilter && sub === activeSubFilter && location.pathname === _listPath(cat, sub)) return;
+  history.replaceState(Object.assign({}, history.state, { cat: activeFilter, sub: activeSubFilter, y: window.scrollY }), '');
+  history.pushState({ cat: cat, sub: sub }, '', _listPath(cat, sub));
+}
+// Picking a category always starts with no subcategory selected
+function _pushCatLink(cat) {
+  _pushListLink(cat, 'all');
+  activeSubFilter = 'all';
 }
 
 function jumpCat(cat) {
@@ -635,7 +653,9 @@ function subcatLabel(slug) {
 function selectSubFilter(sub) {
   // Clicking the already-active tile deselects it (back to "all" within
   // this category) — there's no separate "All" tile in the grid itself.
-  activeSubFilter = (activeSubFilter === sub) ? 'all' : sub;
+  const next = (activeSubFilter === sub) ? 'all' : sub;
+  _pushListLink(activeFilter, next);
+  activeSubFilter = next;
   renderProducts();
   scrollToProducts();
 }

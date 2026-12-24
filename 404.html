@@ -6,8 +6,8 @@
   <meta name="color-scheme" content="light" />
   <meta name="robots" content="noindex" />
   <title>Page Not Found | Expert Hardware Kuwait</title>
-  <!-- Category links (/<category>) and product links (/<category>/<name>-<id> or
-       /<name>-<id>) are not real files —
+  <!-- Category links (/<category>, /<category>/<subcategory>) and product links
+       (/<category>[/<subcategory>]/<name>-<id> or /<name>-<id>) are not real files —
        the storefront draws them in the address bar with history.pushState. A reload
        or a shared link to one lands here (GitHub Pages has no rewrites), so anything
        shaped like that is bounced to the storefront as "/?/<path>"; index.html turns
@@ -17,7 +17,7 @@
   <script>
     (function (l) {
       var p = l.pathname.replace(/^\/+|\/+$/g, ''), s = p.split('/');
-      if (p && (s.length === 1 ? /^[^.]+$/.test(s[0]) : s.length === 2 && /^[^.]+-\d+$/.test(s[1])) &&
+      if (p && p.indexOf('.') < 0 && (s.length < 3 || (s.length === 3 && /-\d+$/.test(s[2]))) &&
           !/^(product|category|admin|code|supabase|scripts|docs)$/.test(s[0])) {
         l.replace(l.protocol + '//' + l.host + '/?/' + p.replace(/&/g, '~and~') +
           (l.search ? '&' + l.search.slice(1).replace(/&/g, '~and~') : '') + l.hash);

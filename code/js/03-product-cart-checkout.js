@@ -272,7 +272,7 @@ function openProduct(id, _fromHistory) {
   // Back / the arrow button only steps to the previous product rather than
   // closing the view.
   if (!_fromHistory) {
-    const st = { pmOpen: true, id: id, cat: activeFilter };
+    const st = { pmOpen: true, id: id, cat: activeFilter, sub: activeSubFilter };
     const url = _pmPath(p);
     if (wasOpen && history.state && history.state.pmOpen) {
       if (history.state.pmCold) st.pmCold = true; // still the entry the visitor landed on
@@ -286,6 +286,7 @@ function openProduct(id, _fromHistory) {
 // ── PRODUCT LINKS ─────────────────────────────────────────────────────────
 // The address bar shows a readable link while a product is open:
 //   browsing a category   →  /<category>/<product-name>-<id>
+//   inside a subcategory  →  /<category>/<subcategory>/<product-name>-<id>
 //   anywhere else (All Products, search, home)  →  /<product-name>-<id>
 // The "-<id>" tail keeps links unique (several products share a name).
 // These are not real files: reloading or sharing one goes through 404.html →
@@ -295,6 +296,9 @@ function _pmPath(p, withCat) {
     const search = document.getElementById('searchInput');
     withCat = typeof activeFilter !== 'undefined' && activeFilter && activeFilter !== 'all' &&
               !(search && search.value.trim());
+  }
+  if (withCat && activeSubFilter !== 'all' && p.subcategory === activeSubFilter) {
+    return _listPath(activeFilter, activeSubFilter) + '/' + productSlug(p);
   }
   return '/' + (withCat && p.category ? encodeURIComponent(catUrlSlug(p.category)) + '/' : '') + productSlug(p);
 }
@@ -310,6 +314,20 @@ function _pmOpenFromLocation() {
   // The visitor already clicked somewhere while the catalog was loading
   if (location.pathname + location.hash !== _pmLanding) return;
   const segs = location.pathname.replace(/^\/+|\/+$/g, '').split('/').filter(Boolean);
+  // /<category>/<subcategory>
+  if (segs.length === 2 && !location.hash.startsWith('#product-')) {
+    const cat = catFromUrlSlug(decodeURIComponent(segs[0]));
+    const sub = cat && subFromUrlSlug(cat, decodeURIComponent(segs[1]));
+    if (sub) {
+      activeFilter = cat;
+      activeSubFilter = sub;
+      syncCatNav(cat);
+      renderProducts();
+      history.replaceState({ cat: cat, sub: sub }, '', _listPath(cat, sub));
+      scrollToProducts();
+      return;
+    }
+  }
   // /<category>
   if (segs.length === 1 && !location.hash.startsWith('#product-') && !/\.[a-z]+$/i.test(segs[0])) {
     const seg = decodeURIComponent(segs[0]);
@@ -325,23 +343,27 @@ function _pmOpenFromLocation() {
     }
     if (!/-\d+$/.test(seg)) { history.replaceState(null, '', '/'); return; } // unknown address → homepage
   }
-  let id = null, cat = '';
+  let id = null, cat = '', subSeg = '';
   const legacy = /^#product-(\d+)$/.exec(location.hash);
   if (legacy) {
     id = parseInt(legacy[1], 10);
-  } else if (segs.length && segs.length <= 2 && !/\.[a-z]+$/i.test(segs[segs.length - 1])) {
+  } else if (segs.length && segs.length <= 3 && !/\.[a-z]+$/i.test(segs[segs.length - 1])) {
     const m = /-(\d+)$/.exec(segs[segs.length - 1]);
-    if (m) { id = parseInt(m[1], 10); cat = segs.length === 2 ? decodeURIComponent(segs[0]) : ''; }
+    if (m) {
+      id = parseInt(m[1], 10); cat = segs.length > 1 ? decodeURIComponent(segs[0]) : '';
+      subSeg = segs.length === 3 ? decodeURIComponent(segs[1]) : '';
+    }
   }
   if (id === null) return;
   const p = getAllProducts().find(x => x.id === id);
   if (!p) { history.replaceState(null, '', '/'); return; } // unknown / hidden product → plain homepage
   if (cat) { // opened from a category link: closing lands on that category's list
     activeFilter = p.category || catFromUrlSlug(cat) || 'all';
+    if (subSeg && p.subcategory && subUrlSlug(p.subcategory) === subSeg) activeSubFilter = p.subcategory;
     if (typeof syncCatNav === 'function') syncCatNav(activeFilter);
     renderProducts();
   }
-  history.replaceState({ pmOpen: true, id: id, cat: activeFilter, pmCold: true }, '', _pmPath(p, !!cat));
+  history.replaceState({ pmOpen: true, id: id, cat: activeFilter, sub: activeSubFilter, pmCold: true }, '', _pmPath(p, !!cat));
   openProduct(id, true);
 }
 
@@ -405,7 +427,7 @@ function closeProduct(_fromHistory) {
     if (history.state.pmCold) {
       // The visitor landed straight on this product link, so there's no earlier
       // entry of ours to go back to — return to the product list in place.
-      history.replaceState({ cat: activeFilter }, '', _catPath(activeFilter));
+      history.replaceState({ cat: activeFilter, sub: activeSubFilter }, '', _listPath(activeFilter, activeSubFilter));
       if (typeof scrollToProducts === 'function') scrollToProducts();
     } else {
       history.back();
@@ -419,9 +441,10 @@ function closeProduct(_fromHistory) {
 // leaving the site, Forward redoes it.
 window.addEventListener('popstate', function(e) {
   const cat = (e.state && e.state.cat) || 'all';
-  if (cat !== activeFilter) {
+  const subCat = (e.state && e.state.sub) || 'all';
+  if (cat !== activeFilter || subCat !== activeSubFilter) {
     activeFilter = cat;
-    activeSubFilter = 'all';
+    activeSubFilter = subCat;
     syncCatNav(cat);
     document.getElementById('searchInput').value = '';
     renderProducts();
