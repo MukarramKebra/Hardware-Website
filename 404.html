@@ -6,6 +6,24 @@
   <meta name="color-scheme" content="light" />
   <meta name="robots" content="noindex" />
   <title>Page Not Found | Expert Hardware Kuwait</title>
+  <!-- Category links (/<category>) and product links (/<category>/<name>-<id> or
+       /<name>-<id>) are not real files —
+       the storefront draws them in the address bar with history.pushState. A reload
+       or a shared link to one lands here (GitHub Pages has no rewrites), so anything
+       shaped like that is bounced to the storefront as "/?/<path>"; index.html turns
+       it back into the clean path and the storefront opens it (an unknown category
+       falls back to the homepage). Anything else is a genuine 404 and shows the
+       page below. -->
+  <script>
+    (function (l) {
+      var p = l.pathname.replace(/^\/+|\/+$/g, ''), s = p.split('/');
+      if (p && (s.length === 1 ? /^[^.]+$/.test(s[0]) : s.length === 2 && /^[^.]+-\d+$/.test(s[1])) &&
+          !/^(product|category|admin|code|supabase|scripts|docs)$/.test(s[0])) {
+        l.replace(l.protocol + '//' + l.host + '/?/' + p.replace(/&/g, '~and~') +
+          (l.search ? '&' + l.search.slice(1).replace(/&/g, '~and~') : '') + l.hash);
+      }
+    }(window.location));
+  </script>
   <!--
     GitHub Pages serves this file automatically for any unmatched path on
     this project (must live at the repo root, filename exactly 404.html —
@@ -55,8 +73,8 @@
 </head>
 <body>
   <header>
-    <a href="/Hardware-Website/">
-      <img src="/Hardware-Website/logo.png" alt="Expert Hardware" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'" />
+    <a href="/">
+      <img src="/logo.png" alt="Expert Hardware" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'" />
       <span class="logo-fallback">EXPERT HARDWARE</span>
     </a>
   </header>
@@ -65,10 +83,10 @@
     <h1>Page Not Found</h1>
     <p>The page you're looking for doesn't exist or may have moved. Check the link, or head back to browse our full catalog of tools and hardware.</p>
     <div class="actions">
-      <a class="btn btn-primary" href="/Hardware-Website/">
+      <a class="btn btn-primary" href="/">
         Back to Homepage
       </a>
-      <a class="btn btn-secondary" href="/Hardware-Website/#categories">
+      <a class="btn btn-secondary" href="/#categories">
         Browse Categories
       </a>
     </div>

@@ -272,13 +272,76 @@ function openProduct(id, _fromHistory) {
   // Back / the arrow button only steps to the previous product rather than
   // closing the view.
   if (!_fromHistory) {
-    const st = { pmOpen: true, id: id };
+    const st = { pmOpen: true, id: id, cat: activeFilter };
+    const url = _pmPath(p);
     if (wasOpen && history.state && history.state.pmOpen) {
-      history.replaceState(st, '', '#product-' + id);
+      if (history.state.pmCold) st.pmCold = true; // still the entry the visitor landed on
+      history.replaceState(st, '', url);
     } else {
-      history.pushState(st, '', '#product-' + id);
+      history.pushState(st, '', url);
     }
   }
+}
+
+// ── PRODUCT LINKS ─────────────────────────────────────────────────────────
+// The address bar shows a readable link while a product is open:
+//   browsing a category   →  /<category>/<product-name>-<id>
+//   anywhere else (All Products, search, home)  →  /<product-name>-<id>
+// The "-<id>" tail keeps links unique (several products share a name).
+// These are not real files: reloading or sharing one goes through 404.html →
+// index.html, which restores the path and _pmOpenFromLocation() opens the product.
+function _pmPath(p, withCat) {
+  if (withCat === undefined) {
+    const search = document.getElementById('searchInput');
+    withCat = typeof activeFilter !== 'undefined' && activeFilter && activeFilter !== 'all' &&
+              !(search && search.value.trim());
+  }
+  return '/' + (withCat && p.category ? encodeURIComponent(p.category) + '/' : '') + productSlug(p);
+}
+
+// Opens whatever the page's own address names — a shared/reloaded category
+// link, product link, or an old #product-<id> link.
+// Runs once, after the full catalog has loaded (see js/06-features.js).
+let _pmDeepLinkDone = false;
+const _pmLanding = location.pathname + location.hash;
+function _pmOpenFromLocation() {
+  if (_pmDeepLinkDone) return;
+  _pmDeepLinkDone = true;
+  // The visitor already clicked somewhere while the catalog was loading
+  if (location.pathname + location.hash !== _pmLanding) return;
+  const segs = location.pathname.replace(/^\/+|\/+$/g, '').split('/').filter(Boolean);
+  // /<category>
+  if (segs.length === 1 && !location.hash.startsWith('#product-') && !/\.[a-z]+$/i.test(segs[0])) {
+    const slug = decodeURIComponent(segs[0]);
+    const pill = Array.from(document.querySelectorAll('.pill')).find(x => x.dataset.filter === slug);
+    if (slug !== 'all' && pill && pill.style.display !== 'none') {
+      activeFilter = slug;
+      syncCatNav(slug);
+      renderProducts();
+      history.replaceState({ cat: slug }, '');
+      scrollToProducts();
+      return;
+    }
+    if (!/-\d+$/.test(slug)) { history.replaceState(null, '', '/'); return; } // unknown address → homepage
+  }
+  let id = null, cat = '';
+  const legacy = /^#product-(\d+)$/.exec(location.hash);
+  if (legacy) {
+    id = parseInt(legacy[1], 10);
+  } else if (segs.length && segs.length <= 2 && !/\.[a-z]+$/i.test(segs[segs.length - 1])) {
+    const m = /-(\d+)$/.exec(segs[segs.length - 1]);
+    if (m) { id = parseInt(m[1], 10); cat = segs.length === 2 ? decodeURIComponent(segs[0]) : ''; }
+  }
+  if (id === null) return;
+  const p = getAllProducts().find(x => x.id === id);
+  if (!p) { history.replaceState(null, '', '/'); return; } // unknown / hidden product → plain homepage
+  if (cat) { // opened from a category link: closing lands on that category's list
+    activeFilter = p.category || cat;
+    if (typeof syncCatNav === 'function') syncCatNav(activeFilter);
+    renderProducts();
+  }
+  history.replaceState({ pmOpen: true, id: id, cat: activeFilter, pmCold: true }, '', _pmPath(p, !!cat));
+  openProduct(id, true);
 }
 
 // Save/unsave from the product page — also flips this button's own state
@@ -338,14 +401,32 @@ function closeProduct(_fromHistory) {
   }
   _pmOpener = null;
   if (!_fromHistory && history.state && history.state.pmOpen) {
-    history.back();
+    if (history.state.pmCold) {
+      // The visitor landed straight on this product link, so there's no earlier
+      // entry of ours to go back to — return to the product list in place.
+      history.replaceState({ cat: activeFilter }, '', _catPath(activeFilter));
+      if (typeof scrollToProducts === 'function') scrollToProducts();
+    } else {
+      history.back();
+    }
   }
 }
 
-// Keeps the product modal in sync with the phone/browser Back and Forward
-// buttons — Back closes the modal (see the history entry openProduct()
-// pushes above) instead of leaving the site, Forward reopens it.
+// Keeps the category list and the product modal in sync with the phone/browser
+// Back and Forward buttons — Back closes the modal (see the history entry
+// openProduct() pushes above) or returns to the previous category instead of
+// leaving the site, Forward redoes it.
 window.addEventListener('popstate', function(e) {
+  const cat = (e.state && e.state.cat) || 'all';
+  if (cat !== activeFilter) {
+    activeFilter = cat;
+    activeSubFilter = 'all';
+    syncCatNav(cat);
+    document.getElementById('searchInput').value = '';
+    renderProducts();
+    if (e.state && typeof e.state.y === 'number') window.scrollTo({ top: e.state.y, behavior: 'instant' });
+    else scrollToProducts();
+  }
   const overlay = document.getElementById('prodOverlay');
   const isOpen  = overlay && overlay.classList.contains('open');
   const wantsModal = e.state && e.state.pmOpen;
@@ -788,6 +869,7 @@ $on('closeCheckout',   'click', () => document.getElementById('checkoutOverlay')
 $on('checkoutOverlay', 'click', e => { if (e.target === document.getElementById('checkoutOverlay')) document.getElementById('checkoutOverlay').classList.remove('open'); });
 document.querySelectorAll('.pill:not([data-custom])').forEach(pill => {
   pill.addEventListener('click', () => {
+    _pushCatLink(pill.dataset.filter);
     activeFilter = pill.dataset.filter;
     syncCatNav(activeFilter);
     renderProducts();

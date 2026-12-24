@@ -664,6 +664,32 @@ loadSBData().catch(function() {
   // its first batch now, so without this a failed fetch leaves the homepage
   // linking to ~48 product pages instead of every product it does know about.
   if (typeof _renderSeoProductLinks === 'function') _renderSeoProductLinks();
+}).then(function() {
+  // Whole catalog is in (or the fetch failed and we're on the built-in list):
+  // if the address is a category or product link, open it now.
+  try { _pmOpenFromLocation(); } catch (e) {}
+});
+
+// <base href="/"> (index.html) makes a bare "#section" link resolve to
+// "/#section", which would reload the whole page whenever the address bar holds
+// a product link. Handle those clicks in-page instead: close any open product,
+// then scroll to the section.
+document.addEventListener('click', function(e) {
+  if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a) return;
+  var h = a.getAttribute('href');
+  e.preventDefault();
+  var overlay = document.getElementById('prodOverlay');
+  var wasOpen = overlay && overlay.classList.contains('open');
+  if (wasOpen) closeProduct();
+  var go = function() {
+    var t = h.length > 1 ? document.getElementById(decodeURIComponent(h.slice(1))) : null;
+    if (t) t.scrollIntoView({ behavior: 'smooth' });
+    else if (h === '#') window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (!wasOpen) history.replaceState(history.state, '', location.pathname + location.search + h);
+  };
+  if (wasOpen) setTimeout(go, 80); else go();
 });
 if (new URLSearchParams(window.location.search).get('q')) {
   setTimeout(scrollToProducts, 300);

@@ -164,7 +164,7 @@ function applyCustomVisibleCats(list, fetchImages) {
       b.dataset.filter = c.slug;
       b.dataset.custom = '1';
       b.textContent = c.label;
-      b.addEventListener('click', function() { activeFilter = c.slug; syncCatNav(activeFilter); renderProducts(); });
+      b.addEventListener('click', function() { _pushCatLink(c.slug); activeFilter = c.slug; syncCatNav(activeFilter); renderProducts(); });
       pills.appendChild(b);
     }
     if (grid && !grid.querySelector('.cat-card[data-cat="' + c.slug + '"]')) {
@@ -561,7 +561,25 @@ function initSideBanners() {
 }
 initSideBanners();
 
+// ── CATEGORY LINKS ────────────────────────────────────────────────────────
+// Each category has its own address (/<category>; "All Products" is /), and
+// picking one adds a history entry, so Back from a product returns to that
+// category and Back again returns to where the visitor was before it.
+function _catPath(cat) {
+  return cat && cat !== 'all' ? '/' + encodeURIComponent(cat) : '/';
+}
+// Call BEFORE activeFilter changes: the entry being left remembers its own
+// category and scroll position so Back can restore both.
+function _pushCatLink(cat) {
+  const overlay = document.getElementById('prodOverlay');
+  if (overlay && overlay.classList.contains('open')) closeProduct(true);
+  if (cat === activeFilter && location.pathname === _catPath(cat)) return;
+  history.replaceState(Object.assign({}, history.state, { cat: activeFilter, y: window.scrollY }), '');
+  history.pushState({ cat: cat }, '', _catPath(cat));
+}
+
 function jumpCat(cat) {
+  _pushCatLink(cat);
   activeFilter = cat;
   activeSubFilter = 'all';
   syncCatNav(cat);
@@ -570,6 +588,7 @@ function jumpCat(cat) {
 }
 
 function filterProducts(category) {
+  _pushCatLink(category);
   activeFilter = category;
   activeSubFilter = 'all';
   syncCatNav(category);

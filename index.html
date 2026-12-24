@@ -9,6 +9,19 @@
        straight at the footer, wherever the tab happened to be scrolled to
        last, instead of the top. Must run before anything else touches
        history — the browser reads this once, synchronously, on load. -->
+  <!-- Category links look like /<category>; product links like
+       /<category>/<product-name-ID> or /<product-name-ID>
+       (the address bar is rewritten with history.pushState when a product opens —
+       see _pmPath() in code/js/03-product-cart-checkout.js). Two things make that safe:
+       1) <base href="/"> keeps every relative URL (images, fetches, lazily loaded
+          assets) resolving from the site root while the address bar is two folders deep.
+          Side effect: a bare "#section" link would navigate to "/#section" and reload
+          the page, so a click handler in js/06-features.js scrolls those in-page instead.
+       2) GitHub Pages has no server rewrites, so a reload / shared link to such a path
+          hits 404.html, which bounces it to "/?/<path>"; the line below turns that back
+          into the clean path before anything else runs. -->
+  <base href="/" />
+  <script>(function(l){if(l.search[0]==='?'&&l.search[1]==='/'){var d=l.search.slice(1).split('&').map(function(s){return s.replace(/~and~/g,'&')});window.history.replaceState(null,null,'/'+d[0].slice(1)+(d[1]?'?'+d.slice(1).join('&'):'')+l.hash)}}(window.location));</script>
   <script>if ('scrollRestoration' in history) history.scrollRestoration = 'manual';</script>
   <!-- No maximum-scale/user-scalable=no — those disable pinch-zoom, a real
        accessibility harm for low-vision users, not just a Lighthouse nit. -->
